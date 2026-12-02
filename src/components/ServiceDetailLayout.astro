@@ -1,0 +1,156 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { url } from '../utils/url';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import WhatsAppFloat from './WhatsAppFloat.astro';
+import { ArrowRight, CheckCircle2 } from '@lucide/astro';
+
+interface ServiceItem {
+  title: string;
+  detail: string;
+}
+
+interface Props {
+  seoTitle: string;
+  seoDescription: string;
+  eyebrow: string;
+  titlePrefix: string;
+  titleAccent: string;
+  subtitle: string;
+  image: string;
+  imageAlt: string;
+  whatsappText: string;
+  items: ServiceItem[];
+  benefits: string[];
+}
+
+const {
+  seoTitle,
+  seoDescription,
+  eyebrow,
+  titlePrefix,
+  titleAccent,
+  subtitle,
+  image,
+  imageAlt,
+  whatsappText,
+  items,
+  benefits,
+} = Astro.props;
+
+const waHref = `https://wa.me/51967744751?text=${encodeURIComponent(whatsappText)}`;
+---
+
+<Layout title={seoTitle} description={seoDescription}>
+  <Header />
+
+  <main>
+    <!-- Hero de especialidad -->
+    <section class="relative bg-plum text-white py-16 lg:py-24 overflow-hidden">
+      <img
+        src={url(image)}
+        alt={imageAlt}
+        class="absolute inset-0 lg:left-auto lg:right-0 lg:w-[60%] w-full h-full object-cover opacity-35 lg:opacity-60"
+      />
+      <div class="absolute inset-0 bg-plum-dark/80 lg:bg-transparent lg:bg-gradient-to-r lg:from-plum-dark lg:from-[40%] lg:via-plum-dark/90 lg:via-[58%] lg:to-transparent"></div>
+
+      <div class="relative z-10 max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
+        <div class="max-w-2xl">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-6 h-[2px] bg-gold"></span>
+            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-gold">
+              {eyebrow}
+            </p>
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-5">
+            {titlePrefix}{' '}
+            <em class="font-serif italic font-medium text-gold">{titleAccent}</em>
+          </h1>
+          <p class="text-slate-200 text-base sm:text-lg leading-relaxed mb-8">
+            {subtitle}
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 whitespace-nowrap bg-gold hover:bg-gold-hover text-plum-dark font-bold text-sm px-6 py-3.5 rounded-md transition-colors"
+            >
+              Consultar por WhatsApp <ArrowRight class="w-4 h-4" />
+            </a>
+            <a
+              href={url("/contacto")}
+              class="inline-flex items-center gap-2 whitespace-nowrap border border-white/30 hover:bg-white/10 text-white font-semibold text-sm px-6 py-3.5 rounded-md transition-colors"
+            >
+              Agenda una reunión
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alcance de servicios + Beneficios -->
+    <section class="py-20 bg-white">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div class="lg:col-span-7">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-6 h-[2px] bg-brand"></span>
+              <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand">
+                Alcance del servicio
+              </p>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-plum tracking-tight mb-8">
+              ¿Cómo respaldamos a tu empresa en esta área?
+            </h2>
+
+            <div class="divide-y divide-slate-200 border-y border-slate-200">
+              {items.map((item, idx) => (
+                <div class="py-5 flex items-start gap-4">
+                  <span class="w-8 h-8 rounded-md bg-brand text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                    0{idx + 1}
+                  </span>
+                  <div>
+                    <h3 class="text-base font-bold text-plum mb-1">{item.title}</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">{item.detail}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="bg-[#F8F7FA] rounded-lg border border-slate-200 p-7 sm:p-8">
+              <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand mb-3">
+                Valor estratégico
+              </p>
+              <h3 class="text-xl font-extrabold text-plum mb-5">
+                Beneficios para tu operación
+              </h3>
+              <ul class="space-y-3.5 mb-8">
+                {benefits.map((b) => (
+                  <li class="flex items-start gap-3 text-sm sm:text-base text-slate-700">
+                    <CheckCircle2 class="w-5 h-5 text-brand shrink-0 mt-0.5" />
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={waHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 bg-brand hover:bg-brand-dark text-white font-semibold text-sm px-6 py-3.5 rounded-md transition-colors"
+              >
+                Solicitar asesoría ahora <ArrowRight class="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+  <WhatsAppFloat />
+</Layout>

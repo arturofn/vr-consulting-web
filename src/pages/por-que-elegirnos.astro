@@ -1,0 +1,117 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { url } from '../utils/url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import { differentiators, workModelSteps } from '../data/landing';
+import { ShieldCheck, Scale, Layers, Clock, Handshake, Rocket, ArrowRight, Search, FileEdit } from '@lucide/astro';
+---
+
+<Layout
+  title="¿Por qué elegirnos? | VR CONSULTING — Tu Departamento Legal Externo"
+  description="Descubre por qué las empresas eligen a VR CONSULTING: atención cercana, visión empresarial, honorarios flexibles y enfoque preventivo."
+>
+  <Header />
+
+  <main>
+    <section class="bg-gradient-to-br from-plum-dark via-plum to-brand-dark text-white py-16 lg:py-24">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-5">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-6 h-[2px] bg-gold"></span>
+              <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-gold">
+                Diferenciadores
+              </p>
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+              ¿Por qué elegir{' '}
+              <em class="font-serif italic font-medium text-gold pr-1.5">VR CONSULTING</em>?
+            </h1>
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-8">
+              Tu tranquilidad legal, nuestro compromiso. Combinamos rigor jurídico con agilidad empresarial.
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <a
+                href="https://wa.me/51967744751?text=Hola%20VR%20CONSULTING%2C%20deseo%20consultar%20por%20sus%20planes%20de%20asesor%C3%ADa."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 whitespace-nowrap bg-gold hover:bg-gold-hover text-plum-dark font-bold text-sm px-6 py-3.5 rounded-md transition-colors"
+              >
+                Consultar por WhatsApp <ArrowRight class="w-4 h-4" />
+              </a>
+              <a
+                href={url("/contacto")}
+                class="inline-flex items-center gap-2 whitespace-nowrap border border-white/30 hover:bg-white/10 text-white font-semibold text-sm px-6 py-3.5 rounded-md transition-colors"
+              >
+                Agenda una reunión
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid sm:grid-cols-2 gap-6 border-t lg:border-t-0 lg:border-l border-white/15 pt-8 lg:pt-0 lg:pl-12">
+            {differentiators.map((item, idx) => (
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-brand-light to-brand-dark border border-white/15 text-white flex items-center justify-center shrink-0 shadow-md">
+                  {idx === 0 && <ShieldCheck class="w-5 h-5" stroke-width={1.75} />}
+                  {idx === 1 && <Scale class="w-5 h-5" stroke-width={1.75} />}
+                  {idx === 2 && <Layers class="w-5 h-5" stroke-width={1.75} />}
+                  {idx === 3 && <Clock class="w-5 h-5" stroke-width={1.75} />}
+                  {idx === 4 && <Handshake class="w-5 h-5" stroke-width={1.75} />}
+                  {idx === 5 && <Rocket class="w-5 h-5" stroke-width={1.75} />}
+                </div>
+                <p class="text-base font-medium text-slate-100 leading-snug">{item}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cómo nos integramos -->
+    <section class="py-20 bg-[#F8F7FA]">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
+        <div class="max-w-3xl mb-12">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-6 h-[2px] bg-brand"></span>
+            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand">
+              Nuestro Modelo de Trabajo
+            </p>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-plum tracking-tight mb-4">
+            Tu departamento legal,{' '}
+            <em class="font-serif italic font-medium text-brand">sin necesidad de tener uno</em>{' '}
+            dentro de tu empresa.
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+            Nos adaptamos a la dimensión, operación y etapa de tu negocio con un proceso claro en 4 pasos.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {workModelSteps.map((item, idx) => (
+            <div class="bg-white rounded-lg border border-slate-200 p-6 flex flex-col">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="w-8 h-8 rounded-md bg-brand text-white text-xs font-bold flex items-center justify-center">
+                  {item.step}
+                </span>
+                <div class="text-brand">
+                  {idx === 0 && <Search class="w-5 h-5" />}
+                  {idx === 1 && <FileEdit class="w-5 h-5" />}
+                  {idx === 2 && <Handshake class="w-5 h-5" />}
+                  {idx === 3 && <ShieldCheck class="w-5 h-5" />}
+                </div>
+              </div>
+              <h3 class="text-base font-bold text-plum mb-2">{item.title}</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">{item.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+  <WhatsAppFloat />
+</Layout>

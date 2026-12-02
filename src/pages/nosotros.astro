@@ -1,0 +1,181 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { url } from '../utils/url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import NosotrosStatsStrip from '../components/NosotrosStatsStrip.astro';
+import ClientesMarquee from '../components/ClientesMarquee.astro';
+import { Briefcase, Shield, Users, ArrowRight } from '@lucide/astro';
+---
+
+<Layout
+  title="Nosotros | VR CONSULTING — Estudio de Abogados para Empresas en Lima"
+  description="Conoce a VR CONSULTING: firma de consultoría legal orientada al mundo empresarial en Lima, Perú. Visión comercial, prevención de riesgos y acompañamiento permanente."
+>
+  <Header />
+
+  <main>
+    <!-- 1. Banner interno -->
+    <section class="bg-plum text-white py-16 lg:py-20 border-b border-white/10">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="w-6 h-[2px] bg-gold"></span>
+          <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-gold">
+            Nosotros · Firma Legal B2B
+          </p>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight max-w-3xl mb-4">
+          No somos solo abogados. Somos el{' '}
+          <em class="font-serif italic font-medium text-gold">respaldo estratégico</em>{' '}
+          que tu empresa necesita.
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+          Integramos conocimiento jurídico, visión comercial y acompañamiento permanente para proteger tus operaciones y facilitar tu crecimiento.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. Foto del equipo + Quiénes somos -->
+    <section class="py-16 lg:py-24 bg-white">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+          <div class="lg:col-span-6">
+            <div class="rounded-lg overflow-hidden border border-slate-200 shadow-sm bg-slate-100">
+              <img
+                src={url("/images/nosotros-equipo.jpg")}
+                alt="Equipo de abogados corporativos de VR Consulting"
+                class="w-full h-[340px] sm:h-[420px] object-cover object-top"
+              />
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-5">
+            <div class="flex items-center gap-3">
+              <span class="w-6 h-[2px] bg-brand"></span>
+              <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand">
+                Nuestro enfoque
+              </p>
+            </div>
+            <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+              Somos una firma de consultoría legal orientada al mundo empresarial. Trabajamos junto a nuestros clientes para comprender sus negocios, identificar sus necesidades y brindar soluciones jurídicas alineadas con sus objetivos.
+            </p>
+            <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+              Creemos que una buena asesoría legal no empieza cuando aparece un problema, sino mucho antes: cuando conocemos al cliente, entendemos su operación y nos anticipamos a los riesgos que podrían afectar su crecimiento.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Nuestra filosofía + 3 pilares + Misión/Visión + Stats -->
+    <section class="py-16 lg:py-24 bg-[#F8F7FA] border-t border-slate-200">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <div class="flex items-center gap-3">
+              <span class="w-6 h-[2px] bg-brand"></span>
+              <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand">
+                Nuestra filosofía
+              </p>
+            </div>
+            <p class="text-2xl sm:text-3xl font-extrabold text-plum tracking-tight leading-snug">
+              Construir relaciones de confianza y convertirnos en un{' '}
+              <em class="font-serif italic font-medium text-brand">aliado estratégico</em>{' '}
+              para cada empresa que acompañamos.
+            </p>
+
+            <div class="pt-2 flex flex-wrap gap-4">
+              <a
+                href="https://wa.me/51967744751?text=Hola%20VR%20CONSULTING%2C%20deseo%20conversar%20con%20su%20equipo%20legal."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 whitespace-nowrap bg-brand hover:bg-brand-dark text-white font-semibold text-sm px-6 py-3.5 rounded-md transition-colors"
+              >
+                Escribir por WhatsApp <ArrowRight class="w-4 h-4" />
+              </a>
+              <a
+                href={url("/servicios")}
+                class="inline-flex items-center gap-2 whitespace-nowrap bg-white border border-slate-300 hover:border-plum text-plum font-semibold text-sm px-6 py-3.5 rounded-md transition-colors"
+              >
+                Ver áreas de práctica
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 divide-y divide-slate-200 border-y border-slate-200">
+            <div class="py-6 flex items-start gap-4">
+              <div class="w-11 h-11 rounded-md bg-brand text-white flex items-center justify-center shrink-0 mt-0.5">
+                <Briefcase class="w-5 h-5" />
+              </div>
+              <div>
+                <h2 class="text-lg font-bold text-plum mb-1">Visión empresarial aplicada</h2>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                  Soluciones jurídicas pensadas para impulsar tus objetivos comerciales y proteger tu rentabilidad.
+                </p>
+              </div>
+            </div>
+            <div class="py-6 flex items-start gap-4">
+              <div class="w-11 h-11 rounded-md bg-brand text-white flex items-center justify-center shrink-0 mt-0.5">
+                <Shield class="w-5 h-5" />
+              </div>
+              <div>
+                <h2 class="text-lg font-bold text-plum mb-1">Prevención antes del conflicto</h2>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                  Anticipamos contingencias laborales, tributarias y contractuales antes de que afecten tu operación.
+                </p>
+              </div>
+            </div>
+            <div class="py-6 flex items-start gap-4">
+              <div class="w-11 h-11 rounded-md bg-brand text-white flex items-center justify-center shrink-0 mt-0.5">
+                <Users class="w-5 h-5" />
+              </div>
+              <div>
+                <h2 class="text-lg font-bold text-plum mb-1">Aliado estratégico permanente</h2>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                  Construimos relaciones de confianza a largo plazo con acompañamiento continuo para tu gerencia.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Misión y Visión (compacto) -->
+        <div class="mt-14 grid md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-lg border border-slate-200 p-7">
+            <div class="flex items-center gap-3 mb-2.5">
+              <span class="w-5 h-[2px] bg-brand"></span>
+              <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand">Misión</p>
+            </div>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+              Brindar asesoría legal estratégica, preventiva y oportuna a las empresas, protegiendo sus operaciones y facilitando decisiones seguras.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-lg border border-slate-200 p-7">
+            <div class="flex items-center gap-3 mb-2.5">
+              <span class="w-5 h-[2px] bg-gold"></span>
+              <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand">Visión</p>
+            </div>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+              Consolidarnos como el aliado legal externo de referencia para empresas en crecimiento en el Perú, combinando rigor jurídico y visión de negocio.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Franja de métricas en fondo oscuro -->
+    <section class="py-12 bg-plum text-white border-y border-white/10">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
+        <NosotrosStatsStrip compact={true} dark={true} />
+      </div>
+    </section>
+
+    <ClientesMarquee />
+  </main>
+
+  <Footer />
+  <WhatsAppFloat />
+</Layout>

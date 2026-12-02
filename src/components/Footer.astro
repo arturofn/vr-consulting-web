@@ -1,0 +1,84 @@
+---
+import { url } from '../utils/url';
+---
+
+<footer class="bg-plum-dark text-white border-t border-white/10">
+  <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-14 lg:py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 items-start">
+    <!-- Marca -->
+    <div class="lg:col-span-4 space-y-4">
+      <a href={url("/")} class="inline-block" aria-label="VR Consulting Inicio">
+        <img src={url("/images/logo-blanco.png")} alt="VR Consulting" class="h-11 w-auto object-contain" />
+      </a>
+      <p class="text-sm text-slate-300 max-w-sm leading-relaxed">
+        Asesoría legal empresarial estratégica y preventiva en Lima, Perú. Protegemos tus operaciones y respaldamos cada decisión de negocio.
+      </p>
+      <div class="pt-1">
+        <a
+          href="https://wa.me/51967744751?text=Hola%20VR%20CONSULTING%2C%20deseo%20informaci%C3%B3n%20sobre%20sus%20servicios%20legales."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold hover:text-white transition-colors"
+        >
+          Escribir por WhatsApp →
+        </a>
+      </div>
+    </div>
+
+    <!-- Navegación -->
+    <div class="lg:col-span-2 space-y-3 text-sm">
+      <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-gold">Menú</p>
+      <ul class="space-y-2.5 text-slate-300">
+        <li><a href={url("/")} class="hover:text-white transition-colors">Inicio</a></li>
+        <li><a href={url("/nosotros")} class="hover:text-white transition-colors">Nosotros</a></li>
+        <li><a href={url("/por-que-elegirnos")} class="hover:text-white transition-colors">¿Por qué elegirnos?</a></li>
+        <li><a href={url("/servicios")} class="hover:text-white transition-colors">Servicios</a></li>
+        <li><a href={url("/contacto")} class="hover:text-white transition-colors">Contacto</a></li>
+      </ul>
+    </div>
+
+    <!-- Áreas de Práctica -->
+    <div class="lg:col-span-3 space-y-3 text-sm">
+      <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-gold">Áreas de Práctica</p>
+      <ul class="space-y-2.5 text-slate-300">
+        <li><a href={url("/servicios/derecho-corporativo")} class="hover:text-white transition-colors">Derecho Corporativo</a></li>
+        <li><a href={url("/servicios/derecho-laboral")} class="hover:text-white transition-colors">Derecho Laboral</a></li>
+        <li><a href={url("/servicios/derecho-tributario")} class="hover:text-white transition-colors">Derecho Tributario</a></li>
+      </ul>
+    </div>
+
+    <!-- Contacto y Horario -->
+    <div class="lg:col-span-3 space-y-3 text-sm">
+      <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-gold">Contacto</p>
+      <ul class="space-y-2.5 text-slate-300">
+        <li>
+          <a href="https://wa.me/51967744751" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
+            967 744 751
+          </a>
+        </li>
+        <li>
+          <a href="mailto:administracion@vrconsulting.pe" class="hover:text-white transition-colors">
+            administracion@vrconsulting.pe
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://maps.google.com/?q=Jos%C3%A9+G%C3%A1lvez+2269,+Lince,+Lima,+Per%C3%BA"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-white transition-colors"
+          >
+            José Gálvez 2269, Lince — Lima, Perú
+          </a>
+        </li>
+        <li class="text-slate-400 text-xs pt-1">Lun a Vie · 9:00 a.m. – 6:00 p.m.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-5 pb-20 sm:pb-5 sm:pr-44 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+      <p>© 2026 VR CONSULTING. Todos los derechos reservados.</p>
+      <p>Legal &amp; Business · Lima, Perú</p>
+    </div>
+  </div>
+</footer>

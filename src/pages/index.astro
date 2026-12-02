@@ -1,0 +1,494 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { url } from '../utils/url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ClientesMarquee from '../components/ClientesMarquee.astro';
+import Icon from '../components/Icon.astro';
+import {
+  Clock,
+  CheckCircle2,
+  Handshake,
+  ShieldCheck,
+  ArrowRight,
+  Scale,
+  Layers,
+  Rocket,
+  Phone,
+  Mail,
+  MapPin,
+} from '@lucide/astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import NosotrosStatsStrip from '../components/NosotrosStatsStrip.astro';
+import {
+  services,
+  differentiators,
+} from '../data/landing';
+
+
+---
+
+<Layout>
+  <Header />
+
+  <main>
+    <!-- 1. INICIO -->
+    <section
+      id="inicio"
+      class="relative min-h-[680px] lg:min-h-[760px] flex items-center bg-plum text-white overflow-hidden"
+    >
+      <img
+        src={url("/images/hero-abogados.jpg")}
+        alt="Equipo de abogados corporativos de VR Consulting"
+        class="absolute inset-0 lg:left-auto lg:right-0 lg:w-[70%] w-full h-full object-cover object-top"
+      />
+      <div
+        class="absolute inset-0 bg-plum-dark/80 lg:bg-transparent lg:bg-gradient-to-r lg:from-plum-dark lg:from-[32%] lg:via-plum-dark/85 lg:via-[48%] lg:to-transparent lg:to-[78%]"
+      ></div>
+
+      <div class="relative z-10 max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 pt-36 pb-24 lg:pt-44 lg:pb-32 w-full">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-3 border-l-2 border-gold pl-3.5 text-[11px] font-bold tracking-[0.2em] uppercase text-gold mb-7">
+            ASESORÍA LEGAL PARA EMPRESAS · LIMA, PERÚ
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight leading-[1.08] text-white mb-6">
+            Respaldo legal estratégico para que tu empresa{' '}
+            <em class="font-serif italic font-medium text-gold not-italic-override">avance segura.</em>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl mb-10 font-normal">
+            <strong class="text-white font-semibold">Asesoría legal empresarial estratégica y preventiva.</strong> Protegemos tus operaciones, anticipamos riesgos y respaldamos cada decisión para que tu empresa crezca con seguridad.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <a
+              href="#servicios"
+              class="inline-flex items-center justify-center gap-3 whitespace-nowrap bg-gold hover:bg-gold-hover text-plum-dark font-bold text-sm tracking-wide px-7 py-4 rounded-md transition-colors"
+            >
+              Conoce nuestras soluciones
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+
+            <a
+              href="https://wa.me/51967744751?text=Hola%20VR%20CONSULTING%2C%20deseo%20consultar%20sobre%20sus%20planes%20de%20asesor%C3%ADa%20legal."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2.5 whitespace-nowrap bg-transparent hover:bg-white/10 border border-white/35 text-white font-semibold text-sm tracking-wide px-7 py-4 rounded-md transition-colors"
+            >
+              Escribir por WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 2. FRANJA RESUMEN NOSOTROS -->
+    <section id="nosotros" class="py-10 bg-white border-b border-slate-200">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 reveal">
+        <NosotrosStatsStrip compact={true} />
+      </div>
+    </section>
+    <!-- 3. NUESTROS SERVICIOS -->
+    <section id="servicios" class="py-20 lg:py-24 bg-[#F8F7FA] border-y border-slate-200">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
+        <div class="max-w-3xl mb-14 pb-8 border-b border-slate-200 reveal">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-6 h-[2px] bg-brand"></span>
+            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand">
+              Áreas de Práctica
+            </p>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-plum tracking-tight leading-tight mb-4">
+            Nuestras áreas de{' '}
+            <em class="font-serif italic font-medium text-brand">práctica legal</em>
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Especialización directa en las tres ramas clave para proteger las operaciones y decisiones de tu empresa.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {services.map((service, idx) => (
+            <article class="reveal group bg-white rounded-lg overflow-hidden border border-slate-200 hover:border-brand hover:shadow-md transition-all flex flex-col" style={`--delay: ${(idx % 3) * 70}ms`}>
+              <div class="relative h-48 overflow-hidden bg-plum border-b border-slate-200">
+                <img
+                  src={url(service.image)}
+                  alt={service.title}
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  loading="lazy"
+                />
+                <div class="absolute top-3 left-3 bg-plum/90 text-gold text-[11px] font-bold tracking-[0.16em] px-2.5 py-1 rounded-sm">
+                  0{idx + 1}
+                </div>
+              </div>
+
+              <div class="p-6 flex-1 flex flex-col">
+                <h3 class="text-xl font-bold text-plum group-hover:text-brand transition-colors leading-snug mb-3">
+                  {service.title}
+                </h3>
+
+                <p class="text-slate-600 text-sm leading-relaxed flex-1">
+                  {service.description}
+                </p>
+
+                <div class="mt-6 pt-4 border-t border-slate-100">
+                  <a
+                    href={url(service.href)}
+                    class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand hover:text-brand-dark"
+                  >
+                    Ver especialidad
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ¿POR QUÉ VR CONSULTING? (Banda ciruela-morado con 6 pilares en grilla 3x2) -->
+    <section
+      id="diferenciadores"
+      class="relative py-20 lg:py-24 bg-gradient-to-br from-plum-dark via-plum to-brand-dark text-white overflow-hidden"
+    >
+      <!-- Acentos sutiles de luz en las esquinas -->
+      <div class="pointer-events-none -top-24 -left-24 w-80 h-80 rounded-full bg-brand/25 blur-3xl absolute" aria-hidden="true"></div>
+      <div class="pointer-events-none -bottom-24 -right-24 w-96 h-96 rounded-full bg-gold/10 blur-3xl absolute" aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-4 reveal">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-6 h-[2px] bg-gold"></span>
+              <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-gold">
+                Diferenciadores
+              </p>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-4">
+              ¿Por qué elegir{' '}
+              <em class="font-serif italic font-medium text-gold pr-1.5">VR CONSULTING</em>?
+            </h2>
+            <p class="text-slate-300 text-base leading-relaxed mb-8">
+              Tu tranquilidad legal, nuestro compromiso. Combinamos rigor jurídico con agilidad empresarial.
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <a
+                href="#contacto"
+                class="inline-flex items-center justify-center gap-2 bg-gold hover:bg-gold-hover text-plum-dark font-bold text-sm px-5 py-3 rounded-md transition-colors"
+              >
+                Agenda una reunión →
+              </a>
+              <a
+                href="https://wa.me/51967744751?text=Hola%20VR%20CONSULTING%2C%20deseo%20informaci%C3%B3n%20sobre%20sus%20servicios%20legales."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 border border-white/30 hover:bg-white/10 text-white font-semibold text-sm px-5 py-3 rounded-md transition-colors"
+              >
+                Consultar por WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-8 border-t lg:border-t-0 lg:border-l border-white/15 pt-8 lg:pt-0 lg:pl-12 reveal" style="--delay: 100ms">
+            {differentiators.map((item, idx) => (
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-brand-light to-brand-dark border border-white/15 text-white flex items-center justify-center shrink-0 shadow-md">
+                  {idx === 0 && <ShieldCheck class="w-5 h-5" stroke-width={1.75} />}
+                  {idx === 1 && <Scale class="w-5 h-5" stroke-width={1.75} />}
+                  {idx === 2 && <Layers class="w-5 h-5" stroke-width={1.75} />}
+                  {idx === 3 && <Clock class="w-5 h-5" stroke-width={1.75} />}
+                  {idx === 4 && <Handshake class="w-5 h-5" stroke-width={1.75} />}
+                  {idx === 5 && <Rocket class="w-5 h-5" stroke-width={1.75} />}
+                </div>
+                <p class="text-sm sm:text-[15px] font-medium text-slate-100 leading-snug">
+                  {item}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <ClientesMarquee />
+
+    <!-- 7. CONTACTO Y FOOTER -->
+    <section id="contacto" class="relative bg-plum-dark text-white overflow-hidden">
+      <img
+        src={url("/images/contacto-estudio.jpg")}
+        alt="Horizonte financiero corporativo al atardecer"
+        class="absolute inset-0 w-full h-full object-cover opacity-70"
+        loading="lazy"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-plum-dark/92 via-plum/70 to-plum-dark/55"></div>
+
+      <div class="relative z-10 max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-20 lg:py-24">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div class="lg:col-span-6 space-y-6 reveal">
+            <img
+              src={url("/images/logo-blanco.png")}
+              alt="VR Consulting Logo Blanco"
+              class="h-12 w-auto object-contain"
+            />
+
+            <div>
+              <div class="flex items-center gap-3 mb-3">
+                <span class="w-6 h-[2px] bg-gold"></span>
+                <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-gold">
+                  Contacto
+                </p>
+              </div>
+              <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-3">
+                Hablemos de{' '}
+                <em class="font-serif italic font-medium text-gold">tu negocio.</em>
+              </h2>
+              <p class="text-slate-200 text-base sm:text-lg leading-relaxed max-w-lg">
+                Tu empresa merece un respaldo legal a su altura. Cuéntanos qué necesitas y coordinamos una reunión.
+              </p>
+            </div>
+
+            <!-- Canales directos en formato limpio -->
+            <div class="space-y-3 pt-2 max-w-lg">
+              <a
+                href="https://wa.me/51967744751?text=Hola%20VR%20CONSULTING%2C%20deseo%20agendar%20una%20reuni%C3%B3n%20para%20mi%20empresa."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group flex items-center justify-between gap-4 p-4 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 backdrop-blur-sm transition-all"
+              >
+                <div class="flex items-center gap-3.5">
+                  <div class="w-10 h-10 rounded-full bg-gold text-plum-dark flex items-center justify-center shrink-0">
+                    <Phone class="w-4 h-4" />
+                  </div>
+                  <div>
+                    <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-gold">Teléfono / WhatsApp</p>
+                    <p class="text-sm sm:text-base font-semibold text-white">967 744 751</p>
+                  </div>
+                </div>
+                <ArrowRight class="w-4 h-4 text-gold group-hover:translate-x-1 transition-transform shrink-0" />
+              </a>
+
+              <a
+                href="mailto:administracion@vrconsulting.pe"
+                class="group flex items-center justify-between gap-4 p-4 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 backdrop-blur-sm transition-all"
+              >
+                <div class="flex items-center gap-3.5">
+                  <div class="w-10 h-10 rounded-full bg-brand text-white flex items-center justify-center shrink-0">
+                    <Mail class="w-4 h-4" />
+                  </div>
+                  <div>
+                    <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-300">Correo electrónico</p>
+                    <p class="text-sm sm:text-base font-semibold text-white">administracion@vrconsulting.pe</p>
+                  </div>
+                </div>
+                <ArrowRight class="w-4 h-4 text-slate-300 group-hover:translate-x-1 transition-transform shrink-0" />
+              </a>
+
+              <a
+                href="https://maps.google.com/?q=Jos%C3%A9+G%C3%A1lvez+2269,+Lince,+Lima,+Per%C3%BA"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group flex items-center justify-between gap-4 p-4 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 backdrop-blur-sm transition-all"
+              >
+                <div class="flex items-center gap-3.5">
+                  <div class="w-10 h-10 rounded-full bg-brand text-white flex items-center justify-center shrink-0">
+                    <MapPin class="w-4 h-4" />
+                  </div>
+                  <div>
+                    <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-300">Oficina</p>
+                    <p class="text-sm sm:text-base font-semibold text-white">José Gálvez 2269, Lince — Lima, Perú</p>
+                  </div>
+                </div>
+                <ArrowRight class="w-4 h-4 text-slate-300 group-hover:translate-x-1 transition-transform shrink-0" />
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="reveal bg-white/95 backdrop-blur-sm text-slate-900 p-7 sm:p-9 rounded-lg border border-white/20 shadow-2xl" style="--delay: 100ms">
+              <div class="flex items-center gap-3 mb-2">
+                <span class="w-5 h-[2px] bg-brand"></span>
+                <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand">
+                  Agenda comercial
+                </p>
+              </div>
+              <h3 class="text-2xl font-extrabold text-plum mb-1.5">
+                Solicita una reunión
+              </h3>
+              <p class="text-sm text-slate-600 mb-6">
+                Conversemos sobre los desafíos legales de tu empresa.
+              </p>
+
+              <form id="lead-form" class="space-y-4">
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="nombre" class="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                      Nombre completo *
+                    </label>
+                    <input
+                      id="nombre"
+                      name="nombre"
+                      type="text"
+                      required
+                      placeholder="Ej. Carlos Mendoza"
+                      class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 text-sm focus:outline-none focus:ring-1 focus:ring-brand focus:border-brand"
+                    />
+                  </div>
+                  <div>
+                    <label for="empresa" class="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                      Empresa *
+                    </label>
+                    <input
+                      id="empresa"
+                      name="empresa"
+                      type="text"
+                      required
+                      placeholder="Nombre de tu empresa"
+                      class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 text-sm focus:outline-none focus:ring-1 focus:ring-brand focus:border-brand"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="correo" class="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                      Correo corporativo *
+                    </label>
+                    <input
+                      id="correo"
+                      name="correo"
+                      type="email"
+                      required
+                      placeholder="nombre@empresa.com"
+                      class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 text-sm focus:outline-none focus:ring-1 focus:ring-brand focus:border-brand"
+                    />
+                  </div>
+                  <div>
+                    <label for="telefono" class="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                      WhatsApp / Teléfono *
+                    </label>
+                    <input
+                      id="telefono"
+                      name="telefono"
+                      type="tel"
+                      required
+                      placeholder="967 744 751"
+                      class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 text-sm focus:outline-none focus:ring-1 focus:ring-brand focus:border-brand"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="area" class="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    Área de interés
+                  </label>
+                  <select
+                    id="area"
+                    name="area"
+                    class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 text-sm bg-white focus:outline-none focus:ring-1 focus:ring-brand focus:border-brand"
+                  >
+                    <option value="Corporativo y Comercial">Corporativo y Comercial</option>
+                    <option value="Laboral">Laboral</option>
+                    <option value="Tributario">Tributario</option>
+                    <option value="Litigios y Controversias">Litigios y Controversias</option>
+                    <option value="Compliance y Protección Empresarial">Compliance y Protección Empresarial</option>
+                    <option value="Inmobiliario y Administrativo">Inmobiliario y Administrativo</option>
+                    <option value="Asesoría Integral / Departamento Legal Externo">Asesoría Integral / Departamento Legal Externo</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="mensaje" class="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    ¿En qué podemos ayudarte?
+                  </label>
+                  <textarea
+                    id="mensaje"
+                    name="mensaje"
+                    rows="3"
+                    placeholder="Cuéntanos brevemente qué necesita tu empresa..."
+                    class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 text-sm focus:outline-none focus:ring-1 focus:ring-brand focus:border-brand"
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  class="w-full bg-brand hover:bg-brand-dark text-white font-bold text-sm uppercase tracking-wider py-4 px-6 rounded-md transition-colors"
+                >
+                  Enviar consulta por WhatsApp →
+                </button>
+
+                <p id="form-feedback" class="hidden text-sm font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-md p-3 text-center">
+                  Abriendo WhatsApp con tu consulta. Un especialista de VR CONSULTING te atenderá de inmediato.
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <Footer />
+
+  <WhatsAppFloat />
+</Layout>
+
+<script>
+  // Scroll reveal (zero-dependency, respects prefers-reduced-motion)
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    revealEls.forEach((el) => observer.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  const form = document.getElementById('lead-form') as HTMLFormElement | null;
+  const feedback = document.getElementById('form-feedback');
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const nombre = String(data.get('nombre') || '').trim();
+    const empresa = String(data.get('empresa') || '').trim();
+    const correo = String(data.get('correo') || '').trim();
+    const telefono = String(data.get('telefono') || '').trim();
+    const area = String(data.get('area') || '').trim();
+    const mensaje = String(data.get('mensaje') || '').trim();
+
+    const lines = [
+      'Hola VR CONSULTING, deseo solicitar una reunión:',
+      `*Nombre:* ${nombre}`,
+      `*Empresa:* ${empresa}`,
+      `*Correo:* ${correo}`,
+      `*Teléfono:* ${telefono}`,
+      `*Área de interés:* ${area}`,
+    ];
+    if (mensaje) {
+      lines.push(`*Consulta:* ${mensaje}`);
+    }
+
+    const whatsappUrl = `https://wa.me/51967744751?text=${encodeURIComponent(lines.join('\n'))}`;
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+
+    feedback?.classList.remove('hidden');
+    form.reset();
+  });
+</script>

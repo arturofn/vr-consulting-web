@@ -1,0 +1,209 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { url } from '../../utils/url';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import WhatsAppFloat from '../../components/WhatsAppFloat.astro';
+import { ArrowRight, CalendarCheck, Clock, Briefcase, Building2, ShoppingBag, Factory, Cpu, HeartPulse } from '@lucide/astro';
+import { sectors } from '../../data/landing';
+
+const coreAreas = [
+  {
+    num: '01',
+    title: 'Derecho Corporativo',
+    description:
+      'Estructuración societaria, redacción y negociación de contratos, gobierno corporativo y respaldo en operaciones comerciales.',
+    image: '/images/servicio-corporativo.jpg',
+    href: '/servicios/derecho-corporativo',
+  },
+  {
+    num: '02',
+    title: 'Derecho Laboral',
+    description:
+      'Gestión laboral preventiva, contratación, desvinculaciones estratégicas, auditorías internas y defensa ante inspecciones de SUNAFIL.',
+    image: '/images/servicio-laboral.jpg',
+    href: '/servicios/derecho-laboral',
+  },
+  {
+    num: '03',
+    title: 'Derecho Tributario',
+    description:
+      'Planeamiento fiscal estratégico, acompañamiento en fiscalizaciones de SUNAT, procedimientos tributarios y mitigación de contingencias.',
+    image: '/images/servicio-tributario.jpg',
+    href: '/servicios/derecho-tributario',
+  },
+];
+---
+
+<Layout
+  title="Servicios Legales para Empresas | VR CONSULTING — Corporativo, Laboral y Tributario"
+  description="Conoce nuestras 3 áreas especializadas para empresas en Perú: Derecho Corporativo, Derecho Laboral y Derecho Tributario."
+>
+  <Header />
+
+  <main>
+    <section class="bg-plum text-white py-16 lg:py-20">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="w-6 h-[2px] bg-gold"></span>
+          <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-gold">
+            Áreas de Práctica
+          </p>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight max-w-3xl mb-4">
+          Soluciones legales enfocadas en las{' '}
+          <em class="font-serif italic font-medium text-gold">necesidades de tu empresa.</em>
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+          Especialización directa en las tres áreas críticas para operar y crecer con seguridad jurídica en el Perú.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3 Áreas Principales -->
+    <section class="py-20 bg-[#F8F7FA]">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
+        <div class="grid lg:grid-cols-3 gap-7">
+          {coreAreas.map((area) => (
+            <article class="group bg-white rounded-lg overflow-hidden border border-slate-200 hover:border-brand hover:shadow-lg transition-all flex flex-col">
+              <div class="relative h-56 overflow-hidden bg-plum border-b border-slate-200">
+                <img
+                  src={url(area.image)}
+                  alt={area.title}
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div class="absolute top-3 left-3 bg-plum/90 text-gold text-[11px] font-bold tracking-[0.16em] px-2.5 py-1 rounded-sm">
+                  {area.num}
+                </div>
+              </div>
+              <div class="p-7 flex-1 flex flex-col">
+                <h2 class="text-2xl font-bold text-plum group-hover:text-brand transition-colors mb-3">
+                  {area.title}
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed flex-1 mb-6">
+                  {area.description}
+                </p>
+                <a
+                  href={url(area.href)}
+                  class="inline-flex items-center gap-2 text-sm font-bold text-brand hover:text-brand-dark uppercase tracking-wider"
+                >
+                  Ver especialidad <ArrowRight class="w-4 h-4" />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Industrias que acompañamos -->
+    <section
+      id="sectores"
+      class="relative py-20 bg-gradient-to-br from-[#F7F3FB] via-white to-[#EFE8F7] border-t border-slate-200 overflow-hidden"
+    >
+      <div class="pointer-events-none absolute -bottom-10 -right-10 w-64 h-64 opacity-80" aria-hidden="true">
+        <div class="absolute bottom-6 right-0 w-72 h-3 bg-brand/25 -rotate-45 origin-bottom-right"></div>
+        <div class="absolute bottom-14 right-0 w-72 h-2 bg-brand/15 -rotate-45 origin-bottom-right"></div>
+      </div>
+
+      <div class="relative z-10 max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
+        <div class="max-w-3xl mb-12">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-6 h-[2px] bg-brand"></span>
+            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand">
+              Sectores
+            </p>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-plum tracking-tight leading-tight mb-4">
+            Industrias que{' '}
+            <em class="font-serif italic font-medium text-brand">acompañamos</em>
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Adaptamos nuestro criterio legal a la realidad operativa de cada sector.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5">
+          {sectors.map((sector, idx) => (
+            <div class="group bg-white rounded-lg border border-slate-200/70 shadow-sm hover:shadow-md hover:border-brand/40 transition-all py-7 px-4 flex flex-col items-center text-center gap-3.5">
+              <div class="text-brand group-hover:scale-110 transition-transform">
+                {idx === 0 && <Building2 class="w-8 h-8" stroke-width={1.75} />}
+                {idx === 1 && <ShoppingBag class="w-8 h-8" stroke-width={1.75} />}
+                {idx === 2 && <Briefcase class="w-8 h-8" stroke-width={1.75} />}
+                {idx === 3 && <Factory class="w-8 h-8" stroke-width={1.75} />}
+                {idx === 4 && <Cpu class="w-8 h-8" stroke-width={1.75} />}
+                {idx === 5 && <HeartPulse class="w-8 h-8" stroke-width={1.75} />}
+              </div>
+              <h3 class="text-sm font-bold text-plum leading-snug">{sector.name}</h3>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Modalidades de contratación -->
+    <section class="py-16 bg-white border-t border-slate-200">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
+        <div class="max-w-2xl mb-10">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-plum tracking-tight mb-2">
+            Modalidades de atención
+          </h2>
+          <p class="text-slate-600 text-base">Elige la forma de trabajo que mejor se adapte a tu empresa.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-5">
+          <a
+            href="https://wa.me/51967744751?text=Hola%20VR%20CONSULTING%2C%20quiero%20consultar%20por%20la%20Asesor%C3%ADa%20Legal%20Permanente%20(Tarifa%20Mensual)."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="p-6 rounded-lg border border-slate-200 hover:border-brand bg-[#FAF9FC] transition-all flex items-start gap-4"
+          >
+            <div class="w-10 h-10 rounded-md bg-brand text-white flex items-center justify-center shrink-0">
+              <CalendarCheck class="w-5 h-5" />
+            </div>
+            <div>
+              <h3 class="font-bold text-plum mb-1">Asesoría Legal Permanente</h3>
+              <p class="text-sm text-slate-600 mb-2">Tarifa mensual fija adaptada a tu volumen operativo.</p>
+              <span class="text-xs font-bold text-brand uppercase tracking-wider">Consultar por WhatsApp →</span>
+            </div>
+          </a>
+
+          <a
+            href="https://wa.me/51967744751?text=Hola%20VR%20CONSULTING%2C%20quiero%20consultar%20por%20la%20Asesor%C3%ADa%20por%20Horas%20(Bajo%20Demanda)."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="p-6 rounded-lg border border-slate-200 hover:border-brand bg-[#FAF9FC] transition-all flex items-start gap-4"
+          >
+            <div class="w-10 h-10 rounded-md bg-brand text-white flex items-center justify-center shrink-0">
+              <Clock class="w-5 h-5" />
+            </div>
+            <div>
+              <h3 class="font-bold text-plum mb-1">Asesoría por Horas</h3>
+              <p class="text-sm text-slate-600 mb-2">Especialistas bajo demanda para consultas puntuales.</p>
+              <span class="text-xs font-bold text-brand uppercase tracking-wider">Consultar por WhatsApp →</span>
+            </div>
+          </a>
+
+          <a
+            href="https://wa.me/51967744751?text=Hola%20VR%20CONSULTING%2C%20quiero%20consultar%20por%20Servicios%20Especializados%20(Por%20Proyecto)."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="p-6 rounded-lg border border-slate-200 hover:border-brand bg-[#FAF9FC] transition-all flex items-start gap-4"
+          >
+            <div class="w-10 h-10 rounded-md bg-brand text-white flex items-center justify-center shrink-0">
+              <Briefcase class="w-5 h-5" />
+            </div>
+            <div>
+              <h3 class="font-bold text-plum mb-1">Servicios Especializados</h3>
+              <p class="text-sm text-slate-600 mb-2">Proyectos específicos, auditorías o contingencias.</p>
+              <span class="text-xs font-bold text-brand uppercase tracking-wider">Consultar por WhatsApp →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+  <WhatsAppFloat />
+</Layout>

@@ -1,0 +1,267 @@
+---
+import { ChevronDown } from '@lucide/astro';
+import { url } from '../utils/url';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const rawPath = Astro.url.pathname;
+const currentPath = (base && rawPath.startsWith(base) ? rawPath.slice(base.length) : rawPath) || '/';
+const isHome = currentPath === '/' || currentPath === '';
+
+const serviceSubLinks = [
+  { label: 'Derecho Corporativo', href: '/servicios/derecho-corporativo' },
+  { label: 'Derecho Laboral', href: '/servicios/derecho-laboral' },
+  { label: 'Derecho Tributario', href: '/servicios/derecho-tributario' },
+];
+
+const isActive = (href: string) => {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+};
+---
+
+<header
+  id="site-header"
+  data-transparent={isHome ? 'true' : 'false'}
+  class={`${isHome ? 'fixed top-0 inset-x-0 bg-gradient-to-b from-plum-dark/85 to-transparent' : 'sticky top-0 bg-white/95 backdrop-blur-md border-b border-slate-200'} z-50 transition-all duration-300`}
+>
+  <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
+    <div class="flex items-center justify-between h-20">
+      <a href={url("/")} class="flex items-center shrink-0" aria-label="VR Consulting Inicio">
+        <img
+          id="logo-dark-bg"
+          src={url("/images/logo-blanco.png")}
+          alt="VR Consulting - Tu socio, tu aliado"
+          class={`h-11 w-auto object-contain ${isHome ? 'block' : 'hidden'}`}
+        />
+        <img
+          id="logo-light-bg"
+          src={url("/images/logo-principal.png")}
+          alt="VR Consulting - Tu socio, tu aliado"
+          class={`h-11 w-auto object-contain ${isHome ? 'hidden' : 'block'}`}
+        />
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-8" aria-label="Navegación principal">
+        <a
+          href={url("/")}
+          data-active={isActive('/') ? 'true' : 'false'}
+          class={`nav-item text-[13px] font-semibold tracking-wide transition-colors py-1 ${
+            isHome
+              ? 'text-gold'
+              : isActive('/')
+                ? 'text-brand'
+                : 'text-slate-700 hover:text-brand'
+          }`}
+        >
+          Inicio
+        </a>
+
+        <a
+          href={url("/nosotros")}
+          data-active={isActive('/nosotros') ? 'true' : 'false'}
+          class={`nav-item text-[13px] font-semibold tracking-wide transition-colors py-1 ${
+            isHome
+              ? 'text-white/90 hover:text-gold'
+              : isActive('/nosotros')
+                ? 'text-brand'
+                : 'text-slate-700 hover:text-brand'
+          }`}
+        >
+          Nosotros
+        </a>
+
+        <a
+          href={url("/por-que-elegirnos")}
+          data-active={isActive('/por-que-elegirnos') ? 'true' : 'false'}
+          class={`nav-item text-[13px] font-semibold tracking-wide transition-colors py-1 ${
+            isHome
+              ? 'text-white/90 hover:text-gold'
+              : isActive('/por-que-elegirnos')
+                ? 'text-brand'
+                : 'text-slate-700 hover:text-brand'
+          }`}
+        >
+          ¿Por qué elegirnos?
+        </a>
+
+        <!-- Dropdown Áreas / Servicios -->
+        <div class="relative group">
+          <a
+            href={url("/servicios")}
+            data-active={isActive('/servicios') ? 'true' : 'false'}
+            class={`nav-item inline-flex items-center gap-1.5 text-[13px] font-semibold tracking-wide transition-colors py-2 ${
+              isHome
+                ? 'text-white/90 hover:text-gold'
+                : isActive('/servicios')
+                  ? 'text-brand'
+                  : 'text-slate-700 hover:text-brand'
+            }`}
+          >
+            Servicios
+            <ChevronDown class="w-3.5 h-3.5 transition-transform group-hover:rotate-180" />
+          </a>
+
+          <div class="invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full pt-2 w-64 z-50">
+            <div class="bg-white rounded-lg border border-slate-200 shadow-xl py-2">
+              <a
+                href={url("/servicios")}
+                class="block px-4 py-2 text-[11px] font-bold uppercase tracking-[0.15em] text-slate-400 hover:text-brand border-b border-slate-100 mb-1"
+              >
+                Todas las áreas →
+              </a>
+              {serviceSubLinks.map((sub) => (
+                <a
+                  href={url(sub.href)}
+                  class={`block px-4 py-2.5 text-sm font-medium transition-colors ${isActive(sub.href) ? 'bg-brand-soft text-brand font-semibold' : 'text-slate-700 hover:bg-brand-soft hover:text-brand'}`}
+                >
+                  {sub.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <a
+          href={url("/contacto")}
+          data-active={isActive('/contacto') ? 'true' : 'false'}
+          class={`nav-item text-[13px] font-semibold tracking-wide transition-colors py-1 ${
+            isHome
+              ? 'text-white/90 hover:text-gold'
+              : isActive('/contacto')
+                ? 'text-brand'
+                : 'text-slate-700 hover:text-brand'
+          }`}
+        >
+          Contacto
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a
+          id="header-cta"
+          href={url("/contacto")}
+          class={`hidden sm:inline-flex items-center gap-2 whitespace-nowrap text-[13px] font-semibold tracking-wide px-5 py-2.5 rounded-md transition-colors ${
+            isHome
+              ? 'bg-gold hover:bg-gold-hover text-plum-dark font-bold'
+              : 'bg-brand hover:bg-brand-dark text-white'
+          }`}
+        >
+          Agenda una reunión
+        </a>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class={`lg:hidden inline-flex items-center justify-center p-2 rounded-md border focus:outline-none transition-colors ${
+            isHome
+              ? 'border-white/30 text-white hover:bg-white/10'
+              : 'border-slate-200 text-slate-700 hover:bg-slate-50'
+          }`}
+          aria-label="Abrir menú"
+          aria-expanded="false"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white">
+    <div class="px-6 py-4 space-y-1">
+      <a href={url("/")} class="mobile-nav-link block px-3 py-2.5 rounded-md text-sm font-semibold text-slate-700 hover:bg-brand-soft hover:text-brand">Inicio</a>
+      <a href={url("/nosotros")} class="mobile-nav-link block px-3 py-2.5 rounded-md text-sm font-semibold text-slate-700 hover:bg-brand-soft hover:text-brand">Nosotros</a>
+      <a href={url("/por-que-elegirnos")} class="mobile-nav-link block px-3 py-2.5 rounded-md text-sm font-semibold text-slate-700 hover:bg-brand-soft hover:text-brand">¿Por qué elegirnos?</a>
+      <div class="pt-1 pb-1">
+        <a href={url("/servicios")} class="mobile-nav-link block px-3 py-2 rounded-md text-sm font-semibold text-brand">Servicios (Áreas)</a>
+        <div class="pl-4 space-y-1 border-l-2 border-brand/20 ml-3 mt-1">
+          {serviceSubLinks.map((sub) => (
+            <a href={url(sub.href)} class="mobile-nav-link block px-3 py-2 rounded-md text-sm text-slate-600 hover:bg-brand-soft hover:text-brand">
+              {sub.label}
+            </a>
+          ))}
+        </div>
+      </div>
+      <a href={url("/contacto")} class="mobile-nav-link block px-3 py-2.5 rounded-md text-sm font-semibold text-slate-700 hover:bg-brand-soft hover:text-brand">Contacto</a>
+      <a
+        href={url("/contacto")}
+        class="mobile-nav-link block text-center bg-brand hover:bg-brand-dark text-white text-sm font-semibold px-4 py-3 rounded-md mt-3"
+      >
+        Agenda una reunión
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('site-header');
+  const logoDark = document.getElementById('logo-dark-bg');
+  const logoLight = document.getElementById('logo-light-bg');
+  const navItems = document.querySelectorAll('.nav-item');
+  const headerCta = document.getElementById('header-cta');
+  const mobileBtn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const links = document.querySelectorAll('.mobile-nav-link');
+
+  const isTransparentMode = header?.getAttribute('data-transparent') === 'true';
+
+  const updateHeaderOnScroll = () => {
+    if (!isTransparentMode || !header) return;
+    const scrolled = window.scrollY > 40;
+
+    if (scrolled) {
+      header.classList.remove('bg-gradient-to-b', 'from-plum-dark/85', 'to-transparent');
+      header.classList.add('bg-white/95', 'backdrop-blur-md', 'border-b', 'border-slate-200', 'shadow-sm');
+      logoDark?.classList.add('hidden');
+      logoLight?.classList.remove('hidden');
+
+      navItems.forEach((el) => {
+        const active = el.getAttribute('data-active') === 'true';
+        el.classList.remove('text-white/90', 'hover:text-gold', 'text-gold');
+        el.classList.add(active ? 'text-brand' : 'text-slate-700', 'hover:text-brand');
+      });
+
+      headerCta?.classList.remove('bg-gold', 'hover:bg-gold-hover', 'text-plum-dark', 'font-bold');
+      headerCta?.classList.add('bg-brand', 'hover:bg-brand-dark', 'text-white');
+
+      mobileBtn?.classList.remove('border-white/30', 'text-white', 'hover:bg-white/10');
+      mobileBtn?.classList.add('border-slate-200', 'text-slate-700', 'hover:bg-slate-50');
+    } else {
+      header.classList.add('bg-gradient-to-b', 'from-plum-dark/85', 'to-transparent');
+      header.classList.remove('bg-white/95', 'backdrop-blur-md', 'border-b', 'border-slate-200', 'shadow-sm');
+      logoDark?.classList.remove('hidden');
+      logoLight?.classList.add('hidden');
+
+      navItems.forEach((el) => {
+        const active = el.getAttribute('data-active') === 'true';
+        el.classList.remove('text-brand', 'text-slate-700', 'hover:text-brand');
+        el.classList.add(active ? 'text-gold' : 'text-white/90', 'hover:text-gold');
+      });
+
+      headerCta?.classList.add('bg-gold', 'hover:bg-gold-hover', 'text-plum-dark', 'font-bold');
+      headerCta?.classList.remove('bg-brand', 'hover:bg-brand-dark', 'text-white');
+
+      mobileBtn?.classList.add('border-white/30', 'text-white', 'hover:bg-white/10');
+      mobileBtn?.classList.remove('border-slate-200', 'text-slate-700', 'hover:bg-slate-50');
+    }
+  };
+
+  if (isTransparentMode) {
+    updateHeaderOnScroll();
+    window.addEventListener('scroll', updateHeaderOnScroll, { passive: true });
+  }
+
+  mobileBtn?.addEventListener('click', () => {
+    const isHidden = menu?.classList.toggle('hidden');
+    mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+  });
+
+  links.forEach((link) => {
+    link.addEventListener('click', () => {
+      menu?.classList.add('hidden');
+      mobileBtn?.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>

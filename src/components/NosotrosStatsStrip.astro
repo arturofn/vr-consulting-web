@@ -1,0 +1,32 @@
+---
+interface Props {
+  compact?: boolean;
+  dark?: boolean;
+}
+const { compact = false, dark = false } = Astro.props;
+---
+
+<div class={compact ? '' : 'mt-16 pt-10 border-t border-slate-200'}>
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-0 items-center">
+    <div class="lg:col-span-5 lg:pr-8">
+      <p class={`text-base sm:text-lg font-bold leading-snug ${dark ? 'text-white' : 'text-plum'}`}>
+        Asesoría legal pensada para empresas que necesitan avanzar
+      </p>
+    </div>
+
+    <div class={`lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-0 sm:divide-x lg:border-l ${dark ? 'sm:divide-white/15 lg:border-white/15' : 'sm:divide-slate-200 lg:border-slate-200'}`}>
+      <div class="sm:px-6 flex items-baseline gap-2.5">
+        <span class={`text-2xl sm:text-3xl font-extrabold tracking-tight ${dark ? 'text-gold' : 'text-brand'}`}>+10</span>
+        <span class={`text-xs sm:text-sm font-medium ${dark ? 'text-slate-300' : 'text-slate-600'}`}>empresas acompañadas</span>
+      </div>
+      <div class="sm:px-6 flex items-baseline gap-2.5">
+        <span class={`text-2xl sm:text-3xl font-extrabold tracking-tight ${dark ? 'text-gold' : 'text-brand'}`}>3</span>
+        <span class={`text-xs sm:text-sm font-medium ${dark ? 'text-slate-300' : 'text-slate-600'}`}>áreas especializadas</span>
+      </div>
+      <div class="sm:px-6 flex items-baseline gap-2.5">
+        <span class={`text-2xl sm:text-3xl font-extrabold tracking-tight ${dark ? 'text-gold' : 'text-brand'}`}>1:1</span>
+        <span class={`text-xs sm:text-sm font-medium ${dark ? 'text-slate-300' : 'text-slate-600'}`}>trato con abogados senior</span>
+      </div>
+    </div>
+  </div>
+</div>

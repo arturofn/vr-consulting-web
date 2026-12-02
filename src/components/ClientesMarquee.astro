@@ -1,0 +1,40 @@
+---
+import { clientLogos } from '../data/landing';
+import { url } from '../utils/url';
+---
+
+<section id="clientes" class="py-20 lg:py-24 bg-[#F5F2F8] border-y border-slate-200 overflow-hidden">
+  <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 mb-12">
+    <div class="flex items-center gap-3 mb-3">
+      <span class="w-6 h-[2px] bg-brand"></span>
+      <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand">
+        Han confiado en nosotros
+      </p>
+    </div>
+    <h2 class="text-3xl sm:text-4xl font-extrabold text-plum tracking-tight leading-tight mb-4">
+      Empresas que avanzan{' '}
+      <em class="font-serif italic font-medium text-brand block sm:inline">con respaldo legal.</em>
+    </h2>
+    <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
+      Empresas de distintos sectores que respaldan sus operaciones y decisiones estratégicas con nuestra asesoría.
+    </p>
+  </div>
+
+  <div class="relative marquee-wrapper">
+    <div class="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-[#F5F2F8] to-transparent z-10" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-[#F5F2F8] to-transparent z-10" aria-hidden="true"></div>
+
+    <div class="animate-marquee-ltr flex items-center gap-5">
+      {[...clientLogos, ...clientLogos].map((logo) => (
+        <div class="bg-white rounded-lg border border-slate-200/80 shadow-sm w-[195px] sm:w-[220px] h-[96px] px-6 py-4 flex items-center justify-center shrink-0">
+          <img
+            src={url(logo.src)}
+            alt={logo.name}
+            class="max-h-14 max-w-full w-auto object-contain grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all duration-300"
+            loading="lazy"
+          />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
