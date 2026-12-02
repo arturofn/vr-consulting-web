@@ -230,8 +230,8 @@ import {
       <div class="absolute inset-0 bg-gradient-to-r from-plum-dark/92 via-plum/70 to-plum-dark/55"></div>
 
       <div class="relative z-10 max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-20 lg:py-24">
-        <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          <div class="lg:col-span-6 space-y-6 reveal">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div class="min-w-0 lg:col-span-6 space-y-6 reveal">
             <img
               src={url("/images/logo-blanco.png")}
               alt="VR Consulting Logo Blanco"
@@ -262,7 +262,7 @@ import {
                 rel="noopener noreferrer"
                 class="group flex items-center justify-between gap-4 p-4 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 backdrop-blur-sm transition-all"
               >
-                <div class="flex items-center gap-3.5">
+                <div class="flex items-center gap-3.5 min-w-0">
                   <div class="w-10 h-10 rounded-full bg-gold text-plum-dark flex items-center justify-center shrink-0">
                     <Phone class="w-4 h-4" />
                   </div>
@@ -278,13 +278,13 @@ import {
                 href="mailto:administracion@vrconsulting.pe"
                 class="group flex items-center justify-between gap-4 p-4 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 backdrop-blur-sm transition-all"
               >
-                <div class="flex items-center gap-3.5">
+                <div class="flex items-center gap-3.5 min-w-0">
                   <div class="w-10 h-10 rounded-full bg-brand text-white flex items-center justify-center shrink-0">
                     <Mail class="w-4 h-4" />
                   </div>
                   <div>
                     <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-300">Correo electrónico</p>
-                    <p class="text-sm sm:text-base font-semibold text-white">administracion@vrconsulting.pe</p>
+                    <p class="text-sm sm:text-base font-semibold text-white break-all">administracion@vrconsulting.pe</p>
                   </div>
                 </div>
                 <ArrowRight class="w-4 h-4 text-slate-300 group-hover:translate-x-1 transition-transform shrink-0" />
@@ -296,7 +296,7 @@ import {
                 rel="noopener noreferrer"
                 class="group flex items-center justify-between gap-4 p-4 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 backdrop-blur-sm transition-all"
               >
-                <div class="flex items-center gap-3.5">
+                <div class="flex items-center gap-3.5 min-w-0">
                   <div class="w-10 h-10 rounded-full bg-brand text-white flex items-center justify-center shrink-0">
                     <MapPin class="w-4 h-4" />
                   </div>
@@ -311,7 +311,7 @@ import {
           </div>
 
           <div class="lg:col-span-6">
-            <div class="reveal bg-white/95 backdrop-blur-sm text-slate-900 p-7 sm:p-9 rounded-lg border border-white/20 shadow-2xl" style="--delay: 100ms">
+            <div class="w-full bg-white/95 backdrop-blur-sm text-slate-900 p-6 sm:p-9 rounded-lg border border-white/20 shadow-2xl reveal" style="--delay: 100ms">
               <div class="flex items-center gap-3 mb-2">
                 <span class="w-5 h-[2px] bg-brand"></span>
                 <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand">
