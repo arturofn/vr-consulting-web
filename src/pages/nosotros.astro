@@ -6,7 +6,8 @@ import Footer from '../components/Footer.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 import NosotrosStatsStrip from '../components/NosotrosStatsStrip.astro';
 import ClientesMarquee from '../components/ClientesMarquee.astro';
-import { Briefcase, Shield, Users, ArrowRight } from '@lucide/astro';
+import { workModelSteps } from '../data/landing';
+import { Briefcase, Shield, Users, ArrowRight, Search, FileEdit, Handshake, ShieldCheck } from '@lucide/astro';
 ---
 
 <Layout
@@ -40,17 +41,17 @@ import { Briefcase, Shield, Users, ArrowRight } from '@lucide/astro';
     <section class="py-16 lg:py-24 bg-white">
       <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
         <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-          <div class="lg:col-span-6">
+          <div class="lg:col-span-6 reveal">
             <div class="rounded-lg overflow-hidden border border-slate-200 shadow-sm bg-slate-100">
               <img
-                src={url("/images/nosotros-equipo.jpg")}
-                alt="Equipo de abogados corporativos de VR Consulting"
-                class="w-full h-[340px] sm:h-[420px] object-cover object-top"
+                src={url("/images/nosotros-estudio.jpg")}
+                alt="Oficina moderna del estudio jurídico VR Consulting"
+                class="w-full h-[340px] sm:h-[420px] object-cover object-center"
               />
             </div>
           </div>
 
-          <div class="lg:col-span-6 space-y-5">
+          <div class="lg:col-span-6 space-y-5 reveal" style="--delay: 90ms">
             <div class="flex items-center gap-3">
               <span class="w-6 h-[2px] bg-brand"></span>
               <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand">
@@ -72,7 +73,7 @@ import { Briefcase, Shield, Users, ArrowRight } from '@lucide/astro';
     <section class="py-16 lg:py-24 bg-[#F8F7FA] border-t border-slate-200">
       <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
         <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          <div class="lg:col-span-6 space-y-6">
+          <div class="lg:col-span-6 space-y-6 reveal">
             <div class="flex items-center gap-3">
               <span class="w-6 h-[2px] bg-brand"></span>
               <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand">
@@ -103,7 +104,7 @@ import { Briefcase, Shield, Users, ArrowRight } from '@lucide/astro';
             </div>
           </div>
 
-          <div class="lg:col-span-6 divide-y divide-slate-200 border-y border-slate-200">
+          <div class="lg:col-span-6 divide-y divide-slate-200 border-y border-slate-200 reveal" style="--delay: 90ms">
             <div class="py-6 flex items-start gap-4">
               <div class="w-11 h-11 rounded-md bg-brand text-white flex items-center justify-center shrink-0 mt-0.5">
                 <Briefcase class="w-5 h-5" />
@@ -140,9 +141,56 @@ import { Briefcase, Shield, Users, ArrowRight } from '@lucide/astro';
           </div>
         </div>
 
-        <!-- Misión y Visión (compacto) -->
-        <div class="mt-14 grid md:grid-cols-2 gap-6">
-          <div class="bg-white rounded-lg border border-slate-200 p-7">
+      </div>
+    </section>
+
+    <!-- 4. Nuestro Modelo de Trabajo -->
+    <section class="py-16 lg:py-24 bg-white border-t border-slate-200">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
+        <div class="max-w-3xl mb-12 reveal">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-6 h-[2px] bg-brand"></span>
+            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand">
+              Nuestro Modelo de Trabajo
+            </p>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-plum tracking-tight mb-4">
+            Tu departamento legal,{' '}
+            <em class="font-serif italic font-medium text-brand">sin necesidad de tener uno</em>{' '}
+            dentro de tu empresa.
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+            Entendemos que cada empresa tiene necesidades distintas. Ofrecemos un modelo de acompañamiento flexible que se integra a tu operación en 4 etapas claras:
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {workModelSteps.map((item, idx) => (
+            <div class="reveal bg-[#F8F7FA] rounded-lg border border-slate-200 p-6 flex flex-col" style={`--delay: ${idx * 70}ms`}>
+              <div class="flex items-center gap-3 mb-4">
+                <span class="w-8 h-8 rounded-md bg-brand text-white text-xs font-bold flex items-center justify-center">
+                  {item.step}
+                </span>
+                <div class="text-brand">
+                  {idx === 0 && <Search class="w-5 h-5" />}
+                  {idx === 1 && <FileEdit class="w-5 h-5" />}
+                  {idx === 2 && <Handshake class="w-5 h-5" />}
+                  {idx === 3 && <ShieldCheck class="w-5 h-5" />}
+                </div>
+              </div>
+              <h3 class="text-base font-bold text-plum mb-2">{item.title}</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">{item.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Misión y Visión (compacto) -->
+    <section class="py-16 lg:py-20 bg-[#F8F7FA] border-t border-slate-200">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-lg border border-slate-200 p-7 reveal">
             <div class="flex items-center gap-3 mb-2.5">
               <span class="w-5 h-[2px] bg-brand"></span>
               <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand">Misión</p>
@@ -152,7 +200,7 @@ import { Briefcase, Shield, Users, ArrowRight } from '@lucide/astro';
             </p>
           </div>
 
-          <div class="bg-white rounded-lg border border-slate-200 p-7">
+          <div class="bg-white rounded-lg border border-slate-200 p-7 reveal" style="--delay: 80ms">
             <div class="flex items-center gap-3 mb-2.5">
               <span class="w-5 h-[2px] bg-gold"></span>
               <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand">Visión</p>
@@ -162,13 +210,11 @@ import { Briefcase, Shield, Users, ArrowRight } from '@lucide/astro';
             </p>
           </div>
         </div>
-
       </div>
     </section>
-
     <!-- Franja de métricas en fondo oscuro -->
     <section class="py-12 bg-plum text-white border-y border-white/10">
-      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 reveal">
         <NosotrosStatsStrip compact={true} dark={true} />
       </div>
     </section>

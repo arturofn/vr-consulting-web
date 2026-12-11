@@ -6,14 +6,14 @@ import Footer from '../components/Footer.astro';
 import ClientesMarquee from '../components/ClientesMarquee.astro';
 import Icon from '../components/Icon.astro';
 import {
-  Clock,
-  CheckCircle2,
-  Handshake,
-  ShieldCheck,
-  ArrowRight,
-  Scale,
+  User,
+  Briefcase,
   Layers,
+  Users,
+  BadgeDollarSign,
   Rocket,
+  CheckCircle2,
+  ArrowRight,
   Phone,
   Mail,
   MapPin,
@@ -38,9 +38,9 @@ import {
       class="relative min-h-[680px] lg:min-h-[760px] flex items-center bg-plum text-white overflow-hidden"
     >
       <img
-        src={url("/images/hero-abogados.jpg")}
-        alt="Equipo de abogados corporativos de VR Consulting"
-        class="absolute inset-0 lg:left-auto lg:right-0 lg:w-[70%] w-full h-full object-cover object-top"
+        src={url("/images/hero-estudio.jpg")}
+        alt="Estudio jurídico moderno y corporativo de VR Consulting"
+        class="absolute inset-0 lg:left-auto lg:right-0 lg:w-[70%] w-full h-full object-cover object-center"
       />
       <div
         class="absolute inset-0 bg-plum-dark/80 lg:bg-transparent lg:bg-gradient-to-r lg:from-plum-dark lg:from-[32%] lg:via-plum-dark/85 lg:via-[48%] lg:to-transparent lg:to-[78%]"
@@ -49,16 +49,16 @@ import {
       <div class="relative z-10 max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 pt-36 pb-24 lg:pt-44 lg:pb-32 w-full">
         <div class="max-w-3xl">
           <div class="inline-flex items-center gap-3 border-l-2 border-gold pl-3.5 text-[11px] font-bold tracking-[0.2em] uppercase text-gold mb-7">
-            ASESORÍA LEGAL PARA EMPRESAS · LIMA, PERÚ
+            VR CONSULTING LEGAL &amp; BUSINESS
           </div>
 
           <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight leading-[1.08] text-white mb-6">
-            Respaldo legal estratégico para que tu empresa{' '}
-            <em class="font-serif italic font-medium text-gold not-italic-override">avance segura.</em>
+            Tu negocio avanza. Nosotros{' '}
+            <em class="font-serif italic font-medium text-gold">respaldamos cada paso.</em>
           </h1>
 
           <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl mb-10 font-normal">
-            <strong class="text-white font-semibold">Asesoría legal empresarial estratégica y preventiva.</strong> Protegemos tus operaciones, anticipamos riesgos y respaldamos cada decisión para que tu empresa crezca con seguridad.
+            Soluciones legales estratégicas para empresas que buscan crecer, operar con seguridad y tomar mejores decisiones.
           </p>
 
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
@@ -66,7 +66,7 @@ import {
               href="#servicios"
               class="inline-flex items-center justify-center gap-3 whitespace-nowrap bg-gold hover:bg-gold-hover text-plum-dark font-bold text-sm tracking-wide px-7 py-4 rounded-md transition-colors"
             >
-              Conoce nuestras soluciones
+              Conoce nuestros servicios
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
@@ -200,15 +200,15 @@ import {
             {differentiators.map((item, idx) => (
               <div class="flex items-center gap-4">
                 <div class="w-12 h-12 rounded-full bg-gradient-to-br from-brand-light to-brand-dark border border-white/15 text-white flex items-center justify-center shrink-0 shadow-md">
-                  {idx === 0 && <ShieldCheck class="w-5 h-5" stroke-width={1.75} />}
-                  {idx === 1 && <Scale class="w-5 h-5" stroke-width={1.75} />}
+                  {idx === 0 && <User class="w-5 h-5" stroke-width={1.75} />}
+                  {idx === 1 && <Briefcase class="w-5 h-5" stroke-width={1.75} />}
                   {idx === 2 && <Layers class="w-5 h-5" stroke-width={1.75} />}
-                  {idx === 3 && <Clock class="w-5 h-5" stroke-width={1.75} />}
-                  {idx === 4 && <Handshake class="w-5 h-5" stroke-width={1.75} />}
+                  {idx === 3 && <Users class="w-5 h-5" stroke-width={1.75} />}
+                  {idx === 4 && <BadgeDollarSign class="w-5 h-5" stroke-width={1.75} />}
                   {idx === 5 && <Rocket class="w-5 h-5" stroke-width={1.75} />}
                 </div>
                 <p class="text-sm sm:text-[15px] font-medium text-slate-100 leading-snug">
-                  {item}
+                  {item.title}
                 </p>
               </div>
             ))}
@@ -441,24 +441,6 @@ import {
 </Layout>
 
 <script>
-  // Scroll reveal (zero-dependency, respects prefers-reduced-motion)
-  const revealEls = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
-    );
-    revealEls.forEach((el) => observer.observe(el));
-  } else {
-    revealEls.forEach((el) => el.classList.add('is-visible'));
-  }
 
   const form = document.getElementById('lead-form') as HTMLFormElement | null;
   const feedback = document.getElementById('form-feedback');

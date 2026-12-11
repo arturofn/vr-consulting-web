@@ -44,32 +44,60 @@ export const workModelSteps = [
   {
     step: '01',
     title: 'Conocemos tu empresa',
-    description: 'Detectamos riesgos legales clave en tu operación.',
+    description:
+      'Identificamos cómo funciona tu negocio, su modelo comercial, sus necesidades operativas y principales riesgos legales.',
   },
   {
     step: '02',
     title: 'Diseñamos una solución',
-    description: 'Definimos el plan legal que mejor se adapta a tu negocio.',
+    description:
+      'Definimos el esquema de acompañamiento legal y honorarios que mejor se adapta a la dimensión y etapa de tu empresa.',
   },
   {
     step: '03',
-    title: 'Acompañamiento continuo',
-    description: 'Resolvemos consultas y gestionamos tus requerimientos diarios.',
+    title: 'Acompañamiento permanente',
+    description:
+      'Atendemos consultas del día a día, revisamos contratos, gestionamos requerimientos y damos seguimiento continuo.',
   },
   {
     step: '04',
-    title: 'Prevención constante',
-    description: 'Nos anticipamos a contingencias para que decidas con seguridad.',
+    title: 'Nos anticipamos a los riesgos',
+    description:
+      'Trabajamos en la prevención de contingencias laborales, tributarias y contractuales para que decidas con seguridad.',
   },
 ];
 
 export const differentiators = [
-  'Atención cercana y personalizada',
-  'Visión empresarial, más allá de lo jurídico',
-  'Soluciones integrales en distintas áreas',
-  'Acompañamiento y seguimiento permanente',
-  'Honorarios adaptados a cada empresa',
-  'Enfoque preventivo orientado a resultados',
+  {
+    title: 'Atención cercana y personalizada',
+    description:
+      'Trato directo con socios especialistas que conocen el día a día de tu operación.',
+  },
+  {
+    title: 'Visión empresarial y real',
+    description:
+      'Vamos más allá del enfoque teórico: buscamos soluciones que viabilicen tus negocios.',
+  },
+  {
+    title: 'Soluciones integrales',
+    description:
+      'Cobertura multidisciplinaria en corporativo, laboral, tributario y litigios en un solo lugar.',
+  },
+  {
+    title: 'Acompañamiento permanente',
+    description:
+      'Seguimiento continuo de tus asuntos legales para que nunca quedes desatendido.',
+  },
+  {
+    title: 'Honorarios adaptados',
+    description:
+      'Esquemas transparentes y ajustados al tamaño y necesidades reales de tu empresa.',
+  },
+  {
+    title: 'Enfoque preventivo',
+    description:
+      'Detectamos contingencias antes de que se conviertan en multas o litigios costosos.',
+  },
 ];
 export const clientLogos = [
   { name: 'CJB', src: '/images/clientes/01_CJB.png' },

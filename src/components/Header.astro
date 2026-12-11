@@ -41,11 +41,11 @@ const isActive = (href: string) => {
         />
       </a>
 
-      <nav class="hidden lg:flex items-center gap-8" aria-label="Navegación principal">
+      <nav class="hidden xl:flex items-center gap-7" aria-label="Navegación principal">
         <a
           href={url("/")}
           data-active={isActive('/') ? 'true' : 'false'}
-          class={`nav-item text-[13px] font-semibold tracking-wide transition-colors py-1 ${
+          class={`nav-item whitespace-nowrap text-[13px] font-semibold tracking-wide transition-colors py-1 ${
             isHome
               ? 'text-gold'
               : isActive('/')
@@ -59,7 +59,7 @@ const isActive = (href: string) => {
         <a
           href={url("/nosotros")}
           data-active={isActive('/nosotros') ? 'true' : 'false'}
-          class={`nav-item text-[13px] font-semibold tracking-wide transition-colors py-1 ${
+          class={`nav-item whitespace-nowrap text-[13px] font-semibold tracking-wide transition-colors py-1 ${
             isHome
               ? 'text-white/90 hover:text-gold'
               : isActive('/nosotros')
@@ -73,7 +73,7 @@ const isActive = (href: string) => {
         <a
           href={url("/por-que-elegirnos")}
           data-active={isActive('/por-que-elegirnos') ? 'true' : 'false'}
-          class={`nav-item text-[13px] font-semibold tracking-wide transition-colors py-1 ${
+          class={`nav-item whitespace-nowrap text-[13px] font-semibold tracking-wide transition-colors py-1 ${
             isHome
               ? 'text-white/90 hover:text-gold'
               : isActive('/por-que-elegirnos')
@@ -81,7 +81,7 @@ const isActive = (href: string) => {
                 : 'text-slate-700 hover:text-brand'
           }`}
         >
-          ¿Por qué elegirnos?
+          ¿Por qué VR Consulting?
         </a>
 
         <!-- Dropdown Áreas / Servicios -->
@@ -89,7 +89,7 @@ const isActive = (href: string) => {
           <a
             href={url("/servicios")}
             data-active={isActive('/servicios') ? 'true' : 'false'}
-            class={`nav-item inline-flex items-center gap-1.5 text-[13px] font-semibold tracking-wide transition-colors py-2 ${
+            class={`nav-item whitespace-nowrap inline-flex items-center gap-1.5 text-[13px] font-semibold tracking-wide transition-colors py-2 ${
               isHome
                 ? 'text-white/90 hover:text-gold'
                 : isActive('/servicios')
@@ -97,7 +97,7 @@ const isActive = (href: string) => {
                   : 'text-slate-700 hover:text-brand'
             }`}
           >
-            Servicios
+            Nuestras áreas de práctica
             <ChevronDown class="w-3.5 h-3.5 transition-transform group-hover:rotate-180" />
           </a>
 
@@ -124,7 +124,7 @@ const isActive = (href: string) => {
         <a
           href={url("/contacto")}
           data-active={isActive('/contacto') ? 'true' : 'false'}
-          class={`nav-item text-[13px] font-semibold tracking-wide transition-colors py-1 ${
+          class={`nav-item whitespace-nowrap text-[13px] font-semibold tracking-wide transition-colors py-1 ${
             isHome
               ? 'text-white/90 hover:text-gold'
               : isActive('/contacto')
@@ -132,7 +132,7 @@ const isActive = (href: string) => {
                 : 'text-slate-700 hover:text-brand'
           }`}
         >
-          Contacto
+          Hablemos de tu negocio
         </a>
       </nav>
 
@@ -152,7 +152,7 @@ const isActive = (href: string) => {
         <button
           id="mobile-menu-btn"
           type="button"
-          class={`lg:hidden inline-flex items-center justify-center p-2 rounded-md border focus:outline-none transition-colors ${
+          class={`xl:hidden inline-flex items-center justify-center p-2 rounded-md border focus:outline-none transition-colors ${
             isHome
               ? 'border-white/30 text-white hover:bg-white/10'
               : 'border-slate-200 text-slate-700 hover:bg-slate-50'
@@ -169,13 +169,13 @@ const isActive = (href: string) => {
   </div>
 
   <!-- Mobile menu -->
-  <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white">
+  <div id="mobile-menu" class="hidden xl:hidden border-t border-slate-200 bg-white">
     <div class="px-6 py-4 space-y-1">
       <a href={url("/")} class="mobile-nav-link block px-3 py-2.5 rounded-md text-sm font-semibold text-slate-700 hover:bg-brand-soft hover:text-brand">Inicio</a>
       <a href={url("/nosotros")} class="mobile-nav-link block px-3 py-2.5 rounded-md text-sm font-semibold text-slate-700 hover:bg-brand-soft hover:text-brand">Nosotros</a>
-      <a href={url("/por-que-elegirnos")} class="mobile-nav-link block px-3 py-2.5 rounded-md text-sm font-semibold text-slate-700 hover:bg-brand-soft hover:text-brand">¿Por qué elegirnos?</a>
+      <a href={url("/por-que-elegirnos")} class="mobile-nav-link block px-3 py-2.5 rounded-md text-sm font-semibold text-slate-700 hover:bg-brand-soft hover:text-brand">¿Por qué VR Consulting?</a>
       <div class="pt-1 pb-1">
-        <a href={url("/servicios")} class="mobile-nav-link block px-3 py-2 rounded-md text-sm font-semibold text-brand">Servicios (Áreas)</a>
+        <a href={url("/servicios")} class="mobile-nav-link block px-3 py-2 rounded-md text-sm font-semibold text-brand">Nuestras áreas de práctica</a>
         <div class="pl-4 space-y-1 border-l-2 border-brand/20 ml-3 mt-1">
           {serviceSubLinks.map((sub) => (
             <a href={url(sub.href)} class="mobile-nav-link block px-3 py-2 rounded-md text-sm text-slate-600 hover:bg-brand-soft hover:text-brand">
@@ -184,7 +184,7 @@ const isActive = (href: string) => {
           ))}
         </div>
       </div>
-      <a href={url("/contacto")} class="mobile-nav-link block px-3 py-2.5 rounded-md text-sm font-semibold text-slate-700 hover:bg-brand-soft hover:text-brand">Contacto</a>
+      <a href={url("/contacto")} class="mobile-nav-link block px-3 py-2.5 rounded-md text-sm font-semibold text-slate-700 hover:bg-brand-soft hover:text-brand">Hablemos de tu negocio</a>
       <a
         href={url("/contacto")}
         class="mobile-nav-link block text-center bg-brand hover:bg-brand-dark text-white text-sm font-semibold px-4 py-3 rounded-md mt-3"

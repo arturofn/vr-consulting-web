@@ -64,8 +64,8 @@ const coreAreas = [
     <section class="py-20 bg-[#F8F7FA]">
       <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
         <div class="grid lg:grid-cols-3 gap-7">
-          {coreAreas.map((area) => (
-            <article class="group bg-white rounded-lg overflow-hidden border border-slate-200 hover:border-brand hover:shadow-lg transition-all flex flex-col">
+          {coreAreas.map((area, idx) => (
+            <article class="reveal group bg-white rounded-lg overflow-hidden border border-slate-200 hover:border-brand hover:shadow-lg transition-all flex flex-col" style={`--delay: ${idx * 70}ms`}>
               <div class="relative h-56 overflow-hidden bg-plum border-b border-slate-200">
                 <img
                   src={url(area.image)}
@@ -107,7 +107,7 @@ const coreAreas = [
       </div>
 
       <div class="relative z-10 max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
-        <div class="max-w-3xl mb-12">
+        <div class="max-w-3xl mb-12 reveal">
           <div class="flex items-center gap-3 mb-3">
             <span class="w-6 h-[2px] bg-brand"></span>
             <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand">
@@ -125,7 +125,7 @@ const coreAreas = [
 
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5">
           {sectors.map((sector, idx) => (
-            <div class="group bg-white rounded-lg border border-slate-200/70 shadow-sm hover:shadow-md hover:border-brand/40 transition-all py-7 px-4 flex flex-col items-center text-center gap-3.5">
+            <div class="reveal group bg-white rounded-lg border border-slate-200/70 shadow-sm hover:shadow-md hover:border-brand/40 transition-all py-7 px-4 flex flex-col items-center text-center gap-3.5" style={`--delay: ${idx * 55}ms`}>
               <div class="text-brand group-hover:scale-110 transition-transform">
                 {idx === 0 && <Building2 class="w-8 h-8" stroke-width={1.75} />}
                 {idx === 1 && <ShoppingBag class="w-8 h-8" stroke-width={1.75} />}
@@ -144,7 +144,7 @@ const coreAreas = [
     <!-- Modalidades de contratación -->
     <section class="py-16 bg-white border-t border-slate-200">
       <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
-        <div class="max-w-2xl mb-10">
+        <div class="max-w-2xl mb-10 reveal">
           <h2 class="text-2xl sm:text-3xl font-extrabold text-plum tracking-tight mb-2">
             Modalidades de atención
           </h2>
@@ -156,7 +156,7 @@ const coreAreas = [
             href="https://wa.me/51967744751?text=Hola%20VR%20CONSULTING%2C%20quiero%20consultar%20por%20la%20Asesor%C3%ADa%20Legal%20Permanente%20(Tarifa%20Mensual)."
             target="_blank"
             rel="noopener noreferrer"
-            class="p-6 rounded-lg border border-slate-200 hover:border-brand bg-[#FAF9FC] transition-all flex items-start gap-4"
+            class="reveal p-6 rounded-lg border border-slate-200 hover:border-brand bg-[#FAF9FC] transition-all flex items-start gap-4"
           >
             <div class="w-10 h-10 rounded-md bg-brand text-white flex items-center justify-center shrink-0">
               <CalendarCheck class="w-5 h-5" />
@@ -172,7 +172,8 @@ const coreAreas = [
             href="https://wa.me/51967744751?text=Hola%20VR%20CONSULTING%2C%20quiero%20consultar%20por%20la%20Asesor%C3%ADa%20por%20Horas%20(Bajo%20Demanda)."
             target="_blank"
             rel="noopener noreferrer"
-            class="p-6 rounded-lg border border-slate-200 hover:border-brand bg-[#FAF9FC] transition-all flex items-start gap-4"
+            class="reveal p-6 rounded-lg border border-slate-200 hover:border-brand bg-[#FAF9FC] transition-all flex items-start gap-4"
+            style="--delay: 70ms"
           >
             <div class="w-10 h-10 rounded-md bg-brand text-white flex items-center justify-center shrink-0">
               <Clock class="w-5 h-5" />
@@ -188,7 +189,8 @@ const coreAreas = [
             href="https://wa.me/51967744751?text=Hola%20VR%20CONSULTING%2C%20quiero%20consultar%20por%20Servicios%20Especializados%20(Por%20Proyecto)."
             target="_blank"
             rel="noopener noreferrer"
-            class="p-6 rounded-lg border border-slate-200 hover:border-brand bg-[#FAF9FC] transition-all flex items-start gap-4"
+            class="reveal p-6 rounded-lg border border-slate-200 hover:border-brand bg-[#FAF9FC] transition-all flex items-start gap-4"
+            style="--delay: 140ms"
           >
             <div class="w-10 h-10 rounded-md bg-brand text-white flex items-center justify-center shrink-0">
               <Briefcase class="w-5 h-5" />
