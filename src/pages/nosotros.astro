@@ -6,8 +6,8 @@ import Footer from '../components/Footer.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 import NosotrosStatsStrip from '../components/NosotrosStatsStrip.astro';
 import ClientesMarquee from '../components/ClientesMarquee.astro';
-import { workModelSteps } from '../data/landing';
-import { Briefcase, Shield, Users, ArrowRight, Search, FileEdit, Handshake, ShieldCheck } from '@lucide/astro';
+import ModeloTrabajoSection from '../components/ModeloTrabajoSection.astro';
+import { Briefcase, Shield, Users, ArrowRight, Target, Compass } from '@lucide/astro';
 ---
 
 <Layout
@@ -88,7 +88,7 @@ import { Briefcase, Shield, Users, ArrowRight, Search, FileEdit, Handshake, Shie
 
             <div class="pt-2 flex flex-wrap gap-4">
               <a
-                href="https://wa.me/51967744751?text=Hola%20VR%20CONSULTING%2C%20deseo%20conversar%20con%20su%20equipo%20legal."
+                href="https://wa.me/51939388374?text=Hola%20VR%20CONSULTING%2C%20deseo%20conversar%20con%20su%20equipo%20legal."
                 target="_blank"
                 rel="noopener noreferrer"
                 class="inline-flex items-center gap-2 whitespace-nowrap bg-brand hover:bg-brand-dark text-white font-semibold text-sm px-6 py-3.5 rounded-md transition-colors"
@@ -104,35 +104,44 @@ import { Briefcase, Shield, Users, ArrowRight, Search, FileEdit, Handshake, Shie
             </div>
           </div>
 
-          <div class="lg:col-span-6 divide-y divide-slate-200 border-y border-slate-200 reveal" style="--delay: 90ms">
-            <div class="py-6 flex items-start gap-4">
-              <div class="w-11 h-11 rounded-md bg-brand text-white flex items-center justify-center shrink-0 mt-0.5">
-                <Briefcase class="w-5 h-5" />
+          <div class="lg:col-span-6 border-t border-slate-200 reveal" style="--delay: 90ms">
+            <div class="group relative py-6 pl-4 border-b border-slate-200 transition-all flex items-start gap-5">
+              <span class="pointer-events-none absolute left-0 inset-y-0 w-[2px] bg-gold opacity-0 group-hover:opacity-100 transition-opacity duration-300" aria-hidden="true"></span>
+              <div class="w-11 h-11 rounded-full bg-white border border-brand/20 shadow-sm text-brand group-hover:bg-plum group-hover:text-gold group-hover:border-plum transition-all duration-300 flex items-center justify-center shrink-0 mt-0.5">
+                <Briefcase class="w-5 h-5" stroke-width={1.45} />
               </div>
               <div>
-                <h2 class="text-lg font-bold text-plum mb-1">Visión empresarial aplicada</h2>
+                <h2 class="text-base sm:text-lg font-bold text-plum mb-1">
+                  <span class="font-serif italic text-xs text-gold mr-2">01</span>Visión empresarial aplicada
+                </h2>
                 <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
                   Soluciones jurídicas pensadas para impulsar tus objetivos comerciales y proteger tu rentabilidad.
                 </p>
               </div>
             </div>
-            <div class="py-6 flex items-start gap-4">
-              <div class="w-11 h-11 rounded-md bg-brand text-white flex items-center justify-center shrink-0 mt-0.5">
-                <Shield class="w-5 h-5" />
+            <div class="group relative py-6 pl-4 border-b border-slate-200 transition-all flex items-start gap-5">
+              <span class="pointer-events-none absolute left-0 inset-y-0 w-[2px] bg-gold opacity-0 group-hover:opacity-100 transition-opacity duration-300" aria-hidden="true"></span>
+              <div class="w-11 h-11 rounded-full bg-white border border-brand/20 shadow-sm text-brand group-hover:bg-plum group-hover:text-gold group-hover:border-plum transition-all duration-300 flex items-center justify-center shrink-0 mt-0.5">
+                <Shield class="w-5 h-5" stroke-width={1.45} />
               </div>
               <div>
-                <h2 class="text-lg font-bold text-plum mb-1">Prevención antes del conflicto</h2>
+                <h2 class="text-base sm:text-lg font-bold text-plum mb-1">
+                  <span class="font-serif italic text-xs text-gold mr-2">02</span>Prevención antes del conflicto
+                </h2>
                 <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
                   Anticipamos contingencias laborales, tributarias y contractuales antes de que afecten tu operación.
                 </p>
               </div>
             </div>
-            <div class="py-6 flex items-start gap-4">
-              <div class="w-11 h-11 rounded-md bg-brand text-white flex items-center justify-center shrink-0 mt-0.5">
-                <Users class="w-5 h-5" />
+            <div class="group relative py-6 pl-4 border-b border-slate-200 transition-all flex items-start gap-5">
+              <span class="pointer-events-none absolute left-0 inset-y-0 w-[2px] bg-gold opacity-0 group-hover:opacity-100 transition-opacity duration-300" aria-hidden="true"></span>
+              <div class="w-11 h-11 rounded-full bg-white border border-brand/20 shadow-sm text-brand group-hover:bg-plum group-hover:text-gold group-hover:border-plum transition-all duration-300 flex items-center justify-center shrink-0 mt-0.5">
+                <Users class="w-5 h-5" stroke-width={1.45} />
               </div>
               <div>
-                <h2 class="text-lg font-bold text-plum mb-1">Aliado estratégico permanente</h2>
+                <h2 class="text-base sm:text-lg font-bold text-plum mb-1">
+                  <span class="font-serif italic text-xs text-gold mr-2">03</span>Aliado estratégico permanente
+                </h2>
                 <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
                   Construimos relaciones de confianza a largo plazo con acompañamiento continuo para tu gerencia.
                 </p>
@@ -144,71 +153,43 @@ import { Briefcase, Shield, Users, ArrowRight, Search, FileEdit, Handshake, Shie
       </div>
     </section>
 
-    <!-- 4. Nuestro Modelo de Trabajo -->
-    <section class="py-16 lg:py-24 bg-white border-t border-slate-200">
-      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
-        <div class="max-w-3xl mb-12 reveal">
-          <div class="flex items-center gap-3 mb-3">
-            <span class="w-6 h-[2px] bg-brand"></span>
-            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand">
-              Nuestro Modelo de Trabajo
-            </p>
-          </div>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-plum tracking-tight mb-4">
-            Tu departamento legal,{' '}
-            <em class="font-serif italic font-medium text-brand">sin necesidad de tener uno</em>{' '}
-            dentro de tu empresa.
-          </h2>
-          <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
-            Entendemos que cada empresa tiene necesidades distintas. Ofrecemos un modelo de acompañamiento flexible que se integra a tu operación en 4 etapas claras:
-          </p>
-        </div>
-
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {workModelSteps.map((item, idx) => (
-            <div class="reveal bg-[#F8F7FA] rounded-lg border border-slate-200 p-6 flex flex-col" style={`--delay: ${idx * 70}ms`}>
-              <div class="flex items-center gap-3 mb-4">
-                <span class="w-8 h-8 rounded-md bg-brand text-white text-xs font-bold flex items-center justify-center">
-                  {item.step}
-                </span>
-                <div class="text-brand">
-                  {idx === 0 && <Search class="w-5 h-5" />}
-                  {idx === 1 && <FileEdit class="w-5 h-5" />}
-                  {idx === 2 && <Handshake class="w-5 h-5" />}
-                  {idx === 3 && <ShieldCheck class="w-5 h-5" />}
-                </div>
-              </div>
-              <h3 class="text-base font-bold text-plum mb-2">{item.title}</h3>
-              <p class="text-sm text-slate-600 leading-relaxed">{item.description}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+    <ModeloTrabajoSection />
 
     <!-- 5. Misión y Visión (compacto) -->
     <section class="py-16 lg:py-20 bg-[#F8F7FA] border-t border-slate-200">
       <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
         <div class="grid md:grid-cols-2 gap-6">
-          <div class="bg-white rounded-lg border border-slate-200 p-7 reveal">
-            <div class="flex items-center gap-3 mb-2.5">
-              <span class="w-5 h-[2px] bg-brand"></span>
-              <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand">Misión</p>
+          <article class="relative overflow-hidden bg-white rounded-xl border border-slate-200/80 p-8 lg:p-10 shadow-[0_6px_28px_-12px_rgba(24,17,35,0.08)] reveal">
+            <div class="absolute left-0 inset-y-6 w-[3px] bg-gradient-to-b from-brand to-gold rounded-r" aria-hidden="true"></div>
+            <div class="flex items-center justify-between gap-4 mb-4">
+              <div class="flex items-center gap-3">
+                <span class="w-5 h-[2px] bg-brand"></span>
+                <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand">Nuestra Misión</p>
+              </div>
+              <Target class="w-5 h-5 text-brand/70" stroke-width={1.4} />
             </div>
-            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+            <h3 class="font-serif italic text-xl sm:text-2xl text-plum mb-3">Propósito que nos guía</h3>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
               Brindar asesoría legal estratégica, preventiva y oportuna a las empresas, protegiendo sus operaciones y facilitando decisiones seguras.
             </p>
-          </div>
+          </article>
 
-          <div class="bg-white rounded-lg border border-slate-200 p-7 reveal" style="--delay: 80ms">
-            <div class="flex items-center gap-3 mb-2.5">
-              <span class="w-5 h-[2px] bg-gold"></span>
-              <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand">Visión</p>
+          <article class="relative overflow-hidden bg-gradient-to-br from-plum via-plum to-brand-dark text-white rounded-xl border border-white/10 p-8 lg:p-10 shadow-lg reveal" style="--delay: 80ms">
+            <div class="pointer-events-none absolute -bottom-16 -right-16 w-48 h-48 rounded-full bg-gold/10 blur-2xl" aria-hidden="true"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-4 mb-4">
+                <div class="flex items-center gap-3">
+                  <span class="w-5 h-[2px] bg-gold"></span>
+                  <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-gold">Nuestra Visión</p>
+                </div>
+                <Compass class="w-5 h-5 text-gold" stroke-width={1.4} />
+              </div>
+              <h3 class="font-serif italic text-xl sm:text-2xl text-gold mb-3">Hacia dónde avanzamos</h3>
+              <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                Consolidarnos como el aliado legal externo de referencia para empresas en crecimiento en el Perú, combinando rigor jurídico y visión de negocio.
+              </p>
             </div>
-            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
-              Consolidarnos como el aliado legal externo de referencia para empresas en crecimiento en el Perú, combinando rigor jurídico y visión de negocio.
-            </p>
-          </div>
+          </article>
         </div>
       </div>
     </section>

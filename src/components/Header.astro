@@ -1,5 +1,5 @@
 ---
-import { ChevronDown } from '@lucide/astro';
+import { ChevronDown, X, ArrowRight } from '@lucide/astro';
 import { url } from '../utils/url';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -11,12 +11,16 @@ const serviceSubLinks = [
   { label: 'Derecho Corporativo', href: '/servicios/derecho-corporativo' },
   { label: 'Derecho Laboral', href: '/servicios/derecho-laboral' },
   { label: 'Derecho Tributario', href: '/servicios/derecho-tributario' },
+  { label: 'Compliance', href: '/servicios/compliance' },
+  { label: 'Protección al Consumidor y Datos Personales', href: '/servicios/proteccion-consumidor-datos' },
 ];
 
 const isActive = (href: string) => {
   if (href === '/') return currentPath === '/';
   return currentPath.startsWith(href);
 };
+
+const isServicesRoute = isActive('/servicios');
 ---
 
 <header
@@ -101,7 +105,7 @@ const isActive = (href: string) => {
             <ChevronDown class="w-3.5 h-3.5 transition-transform group-hover:rotate-180" />
           </a>
 
-          <div class="invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full pt-2 w-64 z-50">
+          <div class="invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full pt-2 w-72 z-50">
             <div class="bg-white rounded-lg border border-slate-200 shadow-xl py-2">
               <a
                 href={url("/servicios")}
@@ -159,6 +163,7 @@ const isActive = (href: string) => {
           }`}
           aria-label="Abrir menú"
           aria-expanded="false"
+          aria-controls="mobile-drawer"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 6h16M4 12h16M4 18h16" />
@@ -167,33 +172,163 @@ const isActive = (href: string) => {
       </div>
     </div>
   </div>
-
-  <!-- Mobile menu -->
-  <div id="mobile-menu" class="hidden xl:hidden border-t border-slate-200 bg-white">
-    <div class="px-6 py-4 space-y-1">
-      <a href={url("/")} class="mobile-nav-link block px-3 py-2.5 rounded-md text-sm font-semibold text-slate-700 hover:bg-brand-soft hover:text-brand">Inicio</a>
-      <a href={url("/nosotros")} class="mobile-nav-link block px-3 py-2.5 rounded-md text-sm font-semibold text-slate-700 hover:bg-brand-soft hover:text-brand">Nosotros</a>
-      <a href={url("/por-que-elegirnos")} class="mobile-nav-link block px-3 py-2.5 rounded-md text-sm font-semibold text-slate-700 hover:bg-brand-soft hover:text-brand">¿Por qué VR Consulting?</a>
-      <div class="pt-1 pb-1">
-        <a href={url("/servicios")} class="mobile-nav-link block px-3 py-2 rounded-md text-sm font-semibold text-brand">Nuestras áreas de práctica</a>
-        <div class="pl-4 space-y-1 border-l-2 border-brand/20 ml-3 mt-1">
-          {serviceSubLinks.map((sub) => (
-            <a href={url(sub.href)} class="mobile-nav-link block px-3 py-2 rounded-md text-sm text-slate-600 hover:bg-brand-soft hover:text-brand">
-              {sub.label}
-            </a>
-          ))}
-        </div>
-      </div>
-      <a href={url("/contacto")} class="mobile-nav-link block px-3 py-2.5 rounded-md text-sm font-semibold text-slate-700 hover:bg-brand-soft hover:text-brand">Hablemos de tu negocio</a>
-      <a
-        href={url("/contacto")}
-        class="mobile-nav-link block text-center bg-brand hover:bg-brand-dark text-white text-sm font-semibold px-4 py-3 rounded-md mt-3"
-      >
-        Agenda una reunión
-      </a>
-    </div>
-  </div>
 </header>
+
+<!-- Backdrop difuminado móvil (fuera de <header> para no quedar atrapado por backdrop-blur) -->
+<div
+  id="mobile-backdrop"
+  class="fixed inset-0 z-[60] bg-plum-dark/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 xl:hidden"
+  aria-hidden="true"
+></div>
+
+<!-- Drawer lateral deslizable de derecha a izquierda -->
+<aside
+  id="mobile-drawer"
+  class="fixed top-0 right-0 bottom-0 z-[70] w-[86%] max-w-sm bg-gradient-to-b from-plum-dark via-plum to-plum-dark text-white border-l border-white/10 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col xl:hidden"
+  aria-label="Menú móvil"
+  aria-hidden="true"
+>
+  <div class="flex items-center justify-between px-6 h-20 border-b border-white/10 shrink-0">
+    <a href={url("/")} class="mobile-nav-link flex items-center" aria-label="VR Consulting Inicio">
+      <img
+        src={url("/images/logo-blanco.png")}
+        alt="VR Consulting - Tu socio, tu aliado"
+        class="h-9 w-auto object-contain"
+      />
+    </a>
+    <button
+      id="mobile-close-btn"
+      type="button"
+      class="w-9 h-9 rounded-full border border-white/20 text-white/85 hover:text-gold hover:border-gold/50 flex items-center justify-center transition-colors"
+      aria-label="Cerrar menú"
+    >
+      <X class="w-4 h-4" />
+    </button>
+  </div>
+
+  <nav class="flex-1 overflow-y-auto px-6 py-6" aria-label="Navegación móvil">
+    <ul class="divide-y divide-white/10">
+      <li>
+        <a
+          href={url("/")}
+          class={`mobile-nav-link flex items-center justify-between py-3.5 text-[15px] font-semibold transition-colors ${
+            isActive('/') ? 'text-gold' : 'text-white/90 hover:text-gold'
+          }`}
+        >
+          <span>Inicio</span>
+          {isActive('/') && <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>}
+        </a>
+      </li>
+
+      <li>
+        <a
+          href={url("/nosotros")}
+          class={`mobile-nav-link flex items-center justify-between py-3.5 text-[15px] font-semibold transition-colors ${
+            isActive('/nosotros') ? 'text-gold' : 'text-white/90 hover:text-gold'
+          }`}
+        >
+          <span>Nosotros</span>
+          {isActive('/nosotros') && <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>}
+        </a>
+      </li>
+
+      <li>
+        <a
+          href={url("/por-que-elegirnos")}
+          class={`mobile-nav-link flex items-center justify-between py-3.5 text-[15px] font-semibold transition-colors ${
+            isActive('/por-que-elegirnos') ? 'text-gold' : 'text-white/90 hover:text-gold'
+          }`}
+        >
+          <span>¿Por qué VR Consulting?</span>
+          {isActive('/por-que-elegirnos') && <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>}
+        </a>
+      </li>
+
+      <!-- Acordeón suave para las 5 áreas de práctica -->
+      <li class="py-1">
+        <div class="flex items-center justify-between gap-2">
+          <a
+            href={url("/servicios")}
+            class={`mobile-nav-link py-2.5 text-[15px] font-semibold transition-colors flex-1 ${
+              isServicesRoute ? 'text-gold' : 'text-white/90 hover:text-gold'
+            }`}
+          >
+            Nuestras áreas de práctica
+          </a>
+          <button
+            id="mobile-services-toggle"
+            type="button"
+            class="w-9 h-9 rounded-md border border-white/15 bg-white/5 hover:border-gold/40 text-white/80 hover:text-gold flex items-center justify-center transition-colors shrink-0"
+            aria-label="Desplegar áreas de práctica"
+            aria-expanded={isServicesRoute ? 'true' : 'false'}
+          >
+            <ChevronDown
+              id="mobile-services-chevron"
+              class={`w-4 h-4 transition-transform duration-300 ${isServicesRoute ? 'rotate-180 text-gold' : ''}`}
+            />
+          </button>
+        </div>
+
+        <div
+          id="mobile-services-panel"
+          class={`grid transition-[grid-template-rows] duration-300 ease-out ${
+            isServicesRoute ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+          }`}
+        >
+          <div class="overflow-hidden">
+            <div class="pl-3.5 border-l border-gold/30 ml-1 mt-1 mb-3 space-y-1">
+              {serviceSubLinks.map((sub) => (
+                <a
+                  href={url(sub.href)}
+                  class={`mobile-nav-link block py-2 px-2.5 rounded-md text-sm transition-colors ${
+                    isActive(sub.href)
+                      ? 'text-gold bg-white/5 font-semibold'
+                      : 'text-slate-300 hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  {sub.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li>
+        <a
+          href={url("/contacto")}
+          class={`mobile-nav-link flex items-center justify-between py-3.5 text-[15px] font-semibold transition-colors ${
+            isActive('/contacto') ? 'text-gold' : 'text-white/90 hover:text-gold'
+          }`}
+        >
+          <span>Hablemos de tu negocio</span>
+          {isActive('/contacto') && <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>}
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="p-6 border-t border-white/10 bg-plum-dark/80 space-y-3 shrink-0">
+    <a
+      href="https://wa.me/51939388374?text=Hola%20VR%20CONSULTING%2C%20deseo%20consultar%20sobre%20sus%20planes%20de%20asesor%C3%ADa%20legal."
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mobile-nav-link w-full inline-flex items-center justify-center gap-2 bg-gold hover:bg-gold-hover text-plum-dark font-bold text-sm px-5 py-3.5 rounded-md transition-colors"
+    >
+      <span>Consultar por WhatsApp</span>
+      <ArrowRight class="w-4 h-4" />
+    </a>
+    <a
+      href={url("/contacto")}
+      class="mobile-nav-link w-full inline-flex items-center justify-center border border-white/25 hover:bg-white/10 text-white font-semibold text-sm px-5 py-3 rounded-md transition-colors"
+    >
+      Agenda una reunión
+    </a>
+    <p class="text-[11px] text-slate-400 text-center pt-1">
+      939 388 374 · administracion@vrconsulting.pe
+    </p>
+  </div>
+</aside>
 
 <script>
   const header = document.getElementById('site-header');
@@ -202,8 +337,13 @@ const isActive = (href: string) => {
   const navItems = document.querySelectorAll('.nav-item');
   const headerCta = document.getElementById('header-cta');
   const mobileBtn = document.getElementById('mobile-menu-btn');
-  const menu = document.getElementById('mobile-menu');
+  const mobileCloseBtn = document.getElementById('mobile-close-btn');
+  const mobileDrawer = document.getElementById('mobile-drawer');
+  const mobileBackdrop = document.getElementById('mobile-backdrop');
   const links = document.querySelectorAll('.mobile-nav-link');
+  const servicesToggle = document.getElementById('mobile-services-toggle');
+  const servicesPanel = document.getElementById('mobile-services-panel');
+  const servicesChevron = document.getElementById('mobile-services-chevron');
 
   const isTransparentMode = header?.getAttribute('data-transparent') === 'true';
 
@@ -253,15 +393,42 @@ const isActive = (href: string) => {
     window.addEventListener('scroll', updateHeaderOnScroll, { passive: true });
   }
 
-  mobileBtn?.addEventListener('click', () => {
-    const isHidden = menu?.classList.toggle('hidden');
-    mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+  const openDrawer = () => {
+    mobileDrawer?.classList.remove('translate-x-full');
+    mobileDrawer?.setAttribute('aria-hidden', 'false');
+    mobileBackdrop?.classList.remove('opacity-0', 'pointer-events-none');
+    mobileBackdrop?.classList.add('opacity-100');
+    mobileBtn?.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeDrawer = () => {
+    mobileDrawer?.classList.add('translate-x-full');
+    mobileDrawer?.setAttribute('aria-hidden', 'true');
+    mobileBackdrop?.classList.add('opacity-0', 'pointer-events-none');
+    mobileBackdrop?.classList.remove('opacity-100');
+    mobileBtn?.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  };
+
+  mobileBtn?.addEventListener('click', openDrawer);
+  mobileCloseBtn?.addEventListener('click', closeDrawer);
+  mobileBackdrop?.addEventListener('click', closeDrawer);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeDrawer();
   });
 
   links.forEach((link) => {
-    link.addEventListener('click', () => {
-      menu?.classList.add('hidden');
-      mobileBtn?.setAttribute('aria-expanded', 'false');
-    });
+    link.addEventListener('click', closeDrawer);
+  });
+
+  servicesToggle?.addEventListener('click', () => {
+    const isExpanded = servicesToggle.getAttribute('aria-expanded') === 'true';
+    servicesToggle.setAttribute('aria-expanded', String(!isExpanded));
+    servicesPanel?.classList.toggle('grid-rows-[1fr]', !isExpanded);
+    servicesPanel?.classList.toggle('grid-rows-[0fr]', isExpanded);
+    servicesChevron?.classList.toggle('rotate-180', !isExpanded);
+    servicesChevron?.classList.toggle('text-gold', !isExpanded);
   });
 </script>

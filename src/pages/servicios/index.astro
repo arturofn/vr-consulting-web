@@ -32,12 +32,28 @@ const coreAreas = [
     image: '/images/servicio-tributario.jpg',
     href: '/servicios/derecho-tributario',
   },
+  {
+    num: '04',
+    title: 'Compliance',
+    description:
+      'Programas de prevención de riesgos penales y administrativos, y cumplimiento normativo sectorial.',
+    image: '/images/servicio-compliance.jpg',
+    href: '/servicios/compliance',
+  },
+  {
+    num: '05',
+    title: 'Protección al Consumidor y Datos Personales',
+    description:
+      'Políticas de privacidad, términos y condiciones, cláusulas de consentimiento, atención de reclamos y defensa administrativa.',
+    image: '/images/servicio-consumidor-datos.jpg',
+    href: '/servicios/proteccion-consumidor-datos',
+  },
 ];
 ---
 
 <Layout
-  title="Servicios Legales para Empresas | VR CONSULTING — Corporativo, Laboral y Tributario"
-  description="Conoce nuestras 3 áreas especializadas para empresas en Perú: Derecho Corporativo, Derecho Laboral y Derecho Tributario."
+  title="Áreas de Práctica | VR CONSULTING — Corporativo, Laboral, Tributario, Compliance y Datos"
+  description="Conoce nuestras 5 áreas especializadas para empresas en Perú: Derecho Corporativo, Laboral, Tributario, Compliance y Protección al Consumidor y Datos Personales."
 >
   <Header />
 
@@ -55,7 +71,7 @@ const coreAreas = [
           <em class="font-serif italic font-medium text-gold">necesidades de tu empresa.</em>
         </h1>
         <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
-          Especialización directa en las tres áreas críticas para operar y crecer con seguridad jurídica en el Perú.
+          Especialización directa en cinco áreas críticas para operar y crecer con seguridad jurídica en el Perú.
         </p>
       </div>
     </section>
@@ -151,55 +167,67 @@ const coreAreas = [
           <p class="text-slate-600 text-base">Elige la forma de trabajo que mejor se adapte a tu empresa.</p>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-5">
+        <div class="grid md:grid-cols-3 gap-6">
           <a
-            href="https://wa.me/51967744751?text=Hola%20VR%20CONSULTING%2C%20quiero%20consultar%20por%20la%20Asesor%C3%ADa%20Legal%20Permanente%20(Tarifa%20Mensual)."
+            href="https://wa.me/51939388374?text=Hola%20VR%20CONSULTING%2C%20quiero%20consultar%20por%20la%20Asesor%C3%ADa%20Legal%20Permanente%20(Tarifa%20Mensual)."
             target="_blank"
             rel="noopener noreferrer"
-            class="reveal p-6 rounded-lg border border-slate-200 hover:border-brand bg-[#FAF9FC] transition-all flex items-start gap-4"
+            class="reveal group relative overflow-hidden bg-white rounded-xl border border-slate-200/80 p-7 shadow-[0_2px_20px_-6px_rgba(24,17,35,0.06)] hover:shadow-[0_16px_34px_-12px_rgba(86,45,131,0.16)] hover:border-brand/30 hover:-translate-y-1 transition-all duration-300 flex flex-col"
           >
-            <div class="w-10 h-10 rounded-md bg-brand text-white flex items-center justify-center shrink-0">
-              <CalendarCheck class="w-5 h-5" />
+            <div class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-brand via-gold to-transparent opacity-60 group-hover:opacity-100 transition-opacity" aria-hidden="true"></div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-11 h-11 rounded-full bg-[#F7F4FB] border border-brand/15 text-brand group-hover:bg-plum group-hover:text-gold group-hover:border-plum transition-all duration-300 flex items-center justify-center shrink-0">
+                <CalendarCheck class="w-5 h-5" stroke-width={1.45} />
+              </div>
+              <span class="font-serif italic text-2xl text-slate-200 group-hover:text-gold transition-colors select-none">01</span>
             </div>
-            <div>
-              <h3 class="font-bold text-plum mb-1">Asesoría Legal Permanente</h3>
-              <p class="text-sm text-slate-600 mb-2">Tarifa mensual fija adaptada a tu volumen operativo.</p>
-              <span class="text-xs font-bold text-brand uppercase tracking-wider">Consultar por WhatsApp →</span>
-            </div>
+            <h3 class="text-lg font-bold text-plum mb-2">Asesoría Legal Permanente</h3>
+            <p class="text-sm text-slate-600 leading-relaxed flex-1 mb-5">Tarifa mensual fija adaptada a tu volumen operativo.</p>
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-brand uppercase tracking-wider group-hover:text-plum transition-colors">
+              Consultar por WhatsApp <ArrowRight class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+            </span>
           </a>
 
           <a
-            href="https://wa.me/51967744751?text=Hola%20VR%20CONSULTING%2C%20quiero%20consultar%20por%20la%20Asesor%C3%ADa%20por%20Horas%20(Bajo%20Demanda)."
+            href="https://wa.me/51939388374?text=Hola%20VR%20CONSULTING%2C%20quiero%20consultar%20por%20la%20Asesor%C3%ADa%20por%20Horas%20(Bajo%20Demanda)."
             target="_blank"
             rel="noopener noreferrer"
-            class="reveal p-6 rounded-lg border border-slate-200 hover:border-brand bg-[#FAF9FC] transition-all flex items-start gap-4"
+            class="reveal group relative overflow-hidden bg-white rounded-xl border border-slate-200/80 p-7 shadow-[0_2px_20px_-6px_rgba(24,17,35,0.06)] hover:shadow-[0_16px_34px_-12px_rgba(86,45,131,0.16)] hover:border-brand/30 hover:-translate-y-1 transition-all duration-300 flex flex-col"
             style="--delay: 70ms"
           >
-            <div class="w-10 h-10 rounded-md bg-brand text-white flex items-center justify-center shrink-0">
-              <Clock class="w-5 h-5" />
+            <div class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-brand via-gold to-transparent opacity-60 group-hover:opacity-100 transition-opacity" aria-hidden="true"></div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-11 h-11 rounded-full bg-[#F7F4FB] border border-brand/15 text-brand group-hover:bg-plum group-hover:text-gold group-hover:border-plum transition-all duration-300 flex items-center justify-center shrink-0">
+                <Clock class="w-5 h-5" stroke-width={1.45} />
+              </div>
+              <span class="font-serif italic text-2xl text-slate-200 group-hover:text-gold transition-colors select-none">02</span>
             </div>
-            <div>
-              <h3 class="font-bold text-plum mb-1">Asesoría por Horas</h3>
-              <p class="text-sm text-slate-600 mb-2">Especialistas bajo demanda para consultas puntuales.</p>
-              <span class="text-xs font-bold text-brand uppercase tracking-wider">Consultar por WhatsApp →</span>
-            </div>
+            <h3 class="text-lg font-bold text-plum mb-2">Asesoría por Horas</h3>
+            <p class="text-sm text-slate-600 leading-relaxed flex-1 mb-5">Especialistas bajo demanda para consultas puntuales.</p>
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-brand uppercase tracking-wider group-hover:text-plum transition-colors">
+              Consultar por WhatsApp <ArrowRight class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+            </span>
           </a>
 
           <a
-            href="https://wa.me/51967744751?text=Hola%20VR%20CONSULTING%2C%20quiero%20consultar%20por%20Servicios%20Especializados%20(Por%20Proyecto)."
+            href="https://wa.me/51939388374?text=Hola%20VR%20CONSULTING%2C%20quiero%20consultar%20por%20Servicios%20Especializados%20(Por%20Proyecto)."
             target="_blank"
             rel="noopener noreferrer"
-            class="reveal p-6 rounded-lg border border-slate-200 hover:border-brand bg-[#FAF9FC] transition-all flex items-start gap-4"
+            class="reveal group relative overflow-hidden bg-white rounded-xl border border-slate-200/80 p-7 shadow-[0_2px_20px_-6px_rgba(24,17,35,0.06)] hover:shadow-[0_16px_34px_-12px_rgba(86,45,131,0.16)] hover:border-brand/30 hover:-translate-y-1 transition-all duration-300 flex flex-col"
             style="--delay: 140ms"
           >
-            <div class="w-10 h-10 rounded-md bg-brand text-white flex items-center justify-center shrink-0">
-              <Briefcase class="w-5 h-5" />
+            <div class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-brand via-gold to-transparent opacity-60 group-hover:opacity-100 transition-opacity" aria-hidden="true"></div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-11 h-11 rounded-full bg-[#F7F4FB] border border-brand/15 text-brand group-hover:bg-plum group-hover:text-gold group-hover:border-plum transition-all duration-300 flex items-center justify-center shrink-0">
+                <Briefcase class="w-5 h-5" stroke-width={1.45} />
+              </div>
+              <span class="font-serif italic text-2xl text-slate-200 group-hover:text-gold transition-colors select-none">03</span>
             </div>
-            <div>
-              <h3 class="font-bold text-plum mb-1">Servicios Especializados</h3>
-              <p class="text-sm text-slate-600 mb-2">Proyectos específicos, auditorías o contingencias.</p>
-              <span class="text-xs font-bold text-brand uppercase tracking-wider">Consultar por WhatsApp →</span>
-            </div>
+            <h3 class="text-lg font-bold text-plum mb-2">Servicios Especializados</h3>
+            <p class="text-sm text-slate-600 leading-relaxed flex-1 mb-5">Proyectos específicos, auditorías o contingencias.</p>
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-brand uppercase tracking-wider group-hover:text-plum transition-colors">
+              Consultar por WhatsApp <ArrowRight class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+            </span>
           </a>
         </div>
       </div>

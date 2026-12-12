@@ -9,7 +9,7 @@ import { Phone, Mail, MapPin, ArrowRight } from '@lucide/astro';
 
 <Layout
   title="Contacto | VR CONSULTING — Agenda una Reunión Legal en Lima"
-  description="Contáctanos por WhatsApp al 967 744 751 o agenda una reunión con VR CONSULTING. Oficina en José Gálvez 2269, Lince, Lima, Perú."
+  description="Contáctanos por WhatsApp al 939 388 374 o agenda una reunión con VR CONSULTING. Oficina en José Gálvez 2269, Lince, Lima, Perú."
 >
   <Header />
 
@@ -41,7 +41,7 @@ import { Phone, Mail, MapPin, ArrowRight } from '@lucide/astro';
 
             <div class="space-y-3 pt-2 max-w-lg">
               <a
-                href="https://wa.me/51967744751?text=Hola%20VR%20CONSULTING%2C%20deseo%20agendar%20una%20reuni%C3%B3n%20para%20mi%20empresa."
+                href="https://wa.me/51939388374?text=Hola%20VR%20CONSULTING%2C%20deseo%20agendar%20una%20reuni%C3%B3n%20para%20mi%20empresa."
                 target="_blank"
                 rel="noopener noreferrer"
                 class="group flex items-center justify-between gap-4 p-4 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 backdrop-blur-sm transition-all"
@@ -52,7 +52,7 @@ import { Phone, Mail, MapPin, ArrowRight } from '@lucide/astro';
                   </div>
                   <div>
                     <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-gold">Teléfono / WhatsApp</p>
-                    <p class="text-sm sm:text-base font-semibold text-white">967 744 751</p>
+                    <p class="text-sm sm:text-base font-semibold text-white">939 388 374</p>
                   </div>
                 </div>
                 <ArrowRight class="w-4 h-4 text-gold group-hover:translate-x-1 transition-transform shrink-0" />
@@ -121,7 +121,7 @@ import { Phone, Mail, MapPin, ArrowRight } from '@lucide/astro';
                   </div>
                   <div>
                     <label for="c-telefono" class="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1.5">WhatsApp / Teléfono *</label>
-                    <input id="c-telefono" name="telefono" type="tel" required placeholder="967 744 751" class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 text-sm focus:outline-none focus:ring-1 focus:ring-brand focus:border-brand" />
+                    <input id="c-telefono" name="telefono" type="tel" required placeholder="939 388 374" class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 text-sm focus:outline-none focus:ring-1 focus:ring-brand focus:border-brand" />
                   </div>
                 </div>
                 <div>
@@ -130,6 +130,8 @@ import { Phone, Mail, MapPin, ArrowRight } from '@lucide/astro';
                     <option value="Derecho Corporativo">Derecho Corporativo</option>
                     <option value="Derecho Laboral">Derecho Laboral</option>
                     <option value="Derecho Tributario">Derecho Tributario</option>
+                    <option value="Compliance">Compliance</option>
+                    <option value="Protección al Consumidor y Datos Personales">Protección al Consumidor y Datos Personales</option>
                     <option value="Asesoría Integral / Departamento Legal Externo">Asesoría Integral / Departamento Legal Externo</option>
                   </select>
                 </div>
@@ -172,7 +174,7 @@ import { Phone, Mail, MapPin, ArrowRight } from '@lucide/astro';
     ];
     const msg = String(data.get('mensaje') || '').trim();
     if (msg) lines.push(`*Consulta:* ${msg}`);
-    window.open(`https://wa.me/51967744751?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
+    window.open(`https://wa.me/51939388374?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
     feedback?.classList.remove('hidden');
     form.reset();
   });

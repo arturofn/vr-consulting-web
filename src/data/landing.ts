@@ -30,6 +30,20 @@ export const services = [
     image: '/images/servicio-tributario.jpg',
     href: '/servicios/derecho-tributario',
   },
+  {
+    title: 'Compliance',
+    description:
+      'Programas de prevención de riesgos penales y administrativos, y cumplimiento normativo sectorial.',
+    image: '/images/servicio-compliance.jpg',
+    href: '/servicios/compliance',
+  },
+  {
+    title: 'Protección al Consumidor y Datos Personales',
+    description:
+      'Políticas de privacidad, términos y condiciones, protocolos de reclamos y defensa administrativa.',
+    image: '/images/servicio-consumidor-datos.jpg',
+    href: '/servicios/proteccion-consumidor-datos',
+  },
 ];
 export const sectors = [
   { name: 'Construcción e Inmobiliario' },

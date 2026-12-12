@@ -1,0 +1,54 @@
+---
+import { workModelSteps } from '../data/landing';
+import { Search, FileEdit, Handshake, ShieldCheck } from '@lucide/astro';
+---
+
+<section class="py-16 lg:py-24 bg-white border-t border-slate-200">
+  <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
+    <div class="max-w-3xl mb-12 reveal">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="w-6 h-[2px] bg-brand"></span>
+        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand">
+          Nuestro Modelo de Trabajo
+        </p>
+      </div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-plum tracking-tight mb-4">
+        Tu departamento legal,{' '}
+        <em class="font-serif italic font-medium text-brand">sin necesidad de tener uno</em>{' '}
+        dentro de tu empresa.
+      </h2>
+      <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+        Entendemos que cada empresa tiene necesidades distintas. Ofrecemos un modelo de acompañamiento flexible que se integra a tu operación en 4 etapas claras:
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {workModelSteps.map((item, idx) => (
+        <article
+          class="reveal group relative overflow-hidden bg-white rounded-xl border border-slate-200/80 p-7 shadow-[0_2px_20px_-6px_rgba(24,17,35,0.06)] hover:shadow-[0_16px_34px_-12px_rgba(86,45,131,0.16)] hover:border-brand/30 hover:-translate-y-1 transition-all duration-300 flex flex-col"
+          style={`--delay: ${idx * 70}ms`}
+        >
+          <div class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-brand via-gold to-transparent opacity-60 group-hover:opacity-100 transition-opacity" aria-hidden="true"></div>
+
+          <div class="flex items-center justify-between mb-6">
+            <div class="w-11 h-11 rounded-full bg-[#F7F4FB] border border-brand/15 text-brand group-hover:bg-plum group-hover:text-gold group-hover:border-plum transition-all duration-300 flex items-center justify-center shrink-0">
+              {idx === 0 && <Search class="w-5 h-5" stroke-width={1.45} />}
+              {idx === 1 && <FileEdit class="w-5 h-5" stroke-width={1.45} />}
+              {idx === 2 && <Handshake class="w-5 h-5" stroke-width={1.45} />}
+              {idx === 3 && <ShieldCheck class="w-5 h-5" stroke-width={1.45} />}
+            </div>
+            <span class="font-serif italic text-3xl text-slate-200 group-hover:text-gold transition-colors select-none">
+              {item.step}
+            </span>
+          </div>
+
+          <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-brand/70 mb-1.5">
+            Etapa {item.step}
+          </p>
+          <h3 class="text-base sm:text-lg font-bold text-plum mb-2.5">{item.title}</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">{item.description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
