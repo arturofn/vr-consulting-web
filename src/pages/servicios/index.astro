@@ -5,55 +5,12 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import WhatsAppFloat from '../../components/WhatsAppFloat.astro';
 import { ArrowRight, CalendarCheck, Clock, Briefcase, Building2, ShoppingBag, Factory, Cpu, HeartPulse } from '@lucide/astro';
-import { sectors } from '../../data/landing';
-
-const coreAreas = [
-  {
-    num: '01',
-    title: 'Derecho Corporativo',
-    description:
-      'Estructuración societaria, redacción y negociación de contratos, gobierno corporativo y respaldo en operaciones comerciales.',
-    image: '/images/servicio-corporativo.jpg',
-    href: '/servicios/derecho-corporativo',
-  },
-  {
-    num: '02',
-    title: 'Derecho Laboral',
-    description:
-      'Gestión laboral preventiva, contratación, desvinculaciones estratégicas, auditorías internas y defensa ante inspecciones de SUNAFIL.',
-    image: '/images/servicio-laboral.jpg',
-    href: '/servicios/derecho-laboral',
-  },
-  {
-    num: '03',
-    title: 'Derecho Tributario',
-    description:
-      'Planeamiento fiscal estratégico, acompañamiento en fiscalizaciones de SUNAT, procedimientos tributarios y mitigación de contingencias.',
-    image: '/images/servicio-tributario.jpg',
-    href: '/servicios/derecho-tributario',
-  },
-  {
-    num: '04',
-    title: 'Compliance',
-    description:
-      'Programas de prevención de riesgos penales y administrativos, y cumplimiento normativo sectorial.',
-    image: '/images/servicio-compliance.jpg',
-    href: '/servicios/compliance',
-  },
-  {
-    num: '05',
-    title: 'Protección al Consumidor y Datos Personales',
-    description:
-      'Políticas de privacidad, términos y condiciones, cláusulas de consentimiento, atención de reclamos y defensa administrativa.',
-    image: '/images/servicio-consumidor-datos.jpg',
-    href: '/servicios/proteccion-consumidor-datos',
-  },
-];
+import { sectors, services } from '../../data/landing';
 ---
 
 <Layout
-  title="Áreas de Práctica | VR CONSULTING — Corporativo, Laboral, Tributario, Compliance y Datos"
-  description="Conoce nuestras 5 áreas especializadas para empresas en Perú: Derecho Corporativo, Laboral, Tributario, Compliance y Protección al Consumidor y Datos Personales."
+  title="Áreas de Práctica | VR CONSULTING — Asesoría Legal Empresarial"
+  description="Conoce nuestras 8 áreas especializadas para empresas en Perú: Corporativo, Laboral y Seguridad Social, Tributario, Compliance, Litigios, Penal, Publicidad, Consumo y Datos Personales, y Propiedad Intelectual."
 >
   <Header />
 
@@ -71,18 +28,18 @@ const coreAreas = [
           <em class="font-serif italic font-medium text-gold">necesidades de tu empresa.</em>
         </h1>
         <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
-          Especialización directa en cinco áreas críticas para operar y crecer con seguridad jurídica en el Perú.
+          Especialización directa en ocho materias estratégicas para operar, proteger tus activos y crecer con seguridad jurídica en el Perú.
         </p>
       </div>
     </section>
 
-    <!-- 3 Áreas Principales -->
+    <!-- 8 Áreas de Práctica -->
     <section class="py-20 bg-[#F8F7FA]">
       <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
-        <div class="grid lg:grid-cols-3 gap-7">
-          {coreAreas.map((area, idx) => (
-            <article class="reveal group bg-white rounded-lg overflow-hidden border border-slate-200 hover:border-brand hover:shadow-lg transition-all flex flex-col" style={`--delay: ${idx * 70}ms`}>
-              <div class="relative h-56 overflow-hidden bg-plum border-b border-slate-200">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {services.map((area, idx) => (
+            <article class="reveal group bg-white rounded-lg overflow-hidden border border-slate-200 hover:border-brand hover:shadow-lg transition-all flex flex-col" style={`--delay: ${(idx % 4) * 70}ms`}>
+              <div class="relative h-48 overflow-hidden bg-plum border-b border-slate-200">
                 <img
                   src={url(area.image)}
                   alt={area.title}
@@ -92,18 +49,18 @@ const coreAreas = [
                   {area.num}
                 </div>
               </div>
-              <div class="p-7 flex-1 flex flex-col">
-                <h2 class="text-2xl font-bold text-plum group-hover:text-brand transition-colors mb-3">
+              <div class="p-6 flex-1 flex flex-col">
+                <h2 class="text-xl font-bold text-plum group-hover:text-brand transition-colors mb-3 leading-snug">
                   {area.title}
                 </h2>
-                <p class="text-slate-600 text-sm sm:text-base leading-relaxed flex-1 mb-6">
+                <p class="text-slate-600 text-sm leading-relaxed flex-1 mb-6">
                   {area.description}
                 </p>
                 <a
                   href={url(area.href)}
-                  class="inline-flex items-center gap-2 text-sm font-bold text-brand hover:text-brand-dark uppercase tracking-wider"
+                  class="inline-flex items-center gap-2 text-xs font-bold text-brand hover:text-brand-dark uppercase tracking-wider"
                 >
-                  Ver especialidad <ArrowRight class="w-4 h-4" />
+                  Ver especialidad <ArrowRight class="w-3.5 h-3.5" />
                 </a>
               </div>
             </article>

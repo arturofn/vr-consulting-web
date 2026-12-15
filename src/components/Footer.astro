@@ -37,19 +37,22 @@ import { url } from '../utils/url';
     </div>
 
     <!-- Áreas de Práctica -->
-    <div class="lg:col-span-3 space-y-3 text-sm">
+    <div class="lg:col-span-4 space-y-3 text-sm">
       <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-gold">Áreas de Práctica</p>
-      <ul class="space-y-2.5 text-slate-300">
-        <li><a href={url("/servicios/derecho-corporativo")} class="hover:text-white transition-colors">Derecho Corporativo</a></li>
-        <li><a href={url("/servicios/derecho-laboral")} class="hover:text-white transition-colors">Derecho Laboral</a></li>
-        <li><a href={url("/servicios/derecho-tributario")} class="hover:text-white transition-colors">Derecho Tributario</a></li>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5 text-slate-300">
+        <li><a href={url("/servicios/corporativo")} class="hover:text-white transition-colors">Corporativo</a></li>
+        <li><a href={url("/servicios/laboral")} class="hover:text-white transition-colors">Laboral y Seguridad Social</a></li>
+        <li><a href={url("/servicios/tributario")} class="hover:text-white transition-colors">Tributario</a></li>
         <li><a href={url("/servicios/compliance")} class="hover:text-white transition-colors">Compliance</a></li>
-        <li><a href={url("/servicios/proteccion-consumidor-datos")} class="hover:text-white transition-colors">Protección al Consumidor y Datos Personales</a></li>
+        <li><a href={url("/servicios/litigios")} class="hover:text-white transition-colors">Litigios</a></li>
+        <li><a href={url("/servicios/penal")} class="hover:text-white transition-colors">Penal</a></li>
+        <li class="sm:col-span-2"><a href={url("/servicios/publicidad-consumo-datos")} class="hover:text-white transition-colors">Publicidad, Consumo y Protección de Datos Personales</a></li>
+        <li class="sm:col-span-2"><a href={url("/servicios/propiedad-intelectual")} class="hover:text-white transition-colors">Propiedad Intelectual</a></li>
       </ul>
     </div>
 
     <!-- Contacto y Horario -->
-    <div class="lg:col-span-3 space-y-3 text-sm">
+    <div class="lg:col-span-2 space-y-3 text-sm">
       <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-gold">Contacto</p>
       <ul class="space-y-2.5 text-slate-300">
         <li>

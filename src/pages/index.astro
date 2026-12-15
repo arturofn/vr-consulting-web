@@ -107,13 +107,13 @@ import {
             <em class="font-serif italic font-medium text-brand">práctica legal</em>
           </h2>
           <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
-            Especialización directa en cinco ramas clave para proteger las operaciones y decisiones de tu empresa.
+            Especialización directa en las áreas clave para proteger las operaciones, activos y decisiones de tu empresa.
           </p>
         </div>
 
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {services.map((service, idx) => (
-            <article class="reveal group bg-white rounded-lg overflow-hidden border border-slate-200 hover:border-brand hover:shadow-md transition-all flex flex-col" style={`--delay: ${(idx % 3) * 70}ms`}>
+            <article class="reveal group bg-white rounded-lg overflow-hidden border border-slate-200 hover:border-brand hover:shadow-md transition-all flex flex-col" style={`--delay: ${(idx % 4) * 70}ms`}>
               <div class="relative h-48 overflow-hidden bg-plum border-b border-slate-200">
                 <img
                   src={url(service.image)}
@@ -401,11 +401,14 @@ import {
                     name="area"
                     class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 text-sm bg-white focus:outline-none focus:ring-1 focus:ring-brand focus:border-brand"
                   >
-                    <option value="Derecho Corporativo">Derecho Corporativo</option>
-                    <option value="Derecho Laboral">Derecho Laboral</option>
-                    <option value="Derecho Tributario">Derecho Tributario</option>
+                    <option value="Corporativo">Corporativo</option>
+                    <option value="Laboral y Seguridad Social">Laboral y Seguridad Social</option>
+                    <option value="Tributario">Tributario</option>
                     <option value="Compliance">Compliance</option>
-                    <option value="Protección al Consumidor y Datos Personales">Protección al Consumidor y Datos Personales</option>
+                    <option value="Litigios">Litigios</option>
+                    <option value="Penal">Penal</option>
+                    <option value="Publicidad, Consumo y Protección de Datos Personales">Publicidad, Consumo y Protección de Datos Personales</option>
+                    <option value="Propiedad Intelectual">Propiedad Intelectual</option>
                     <option value="Asesoría Integral / Departamento Legal Externo">Asesoría Integral / Departamento Legal Externo</option>
                   </select>
                 </div>

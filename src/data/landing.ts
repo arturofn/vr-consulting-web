@@ -10,27 +10,31 @@ export const navLinks = [
 
 export const services = [
   {
-    title: 'Derecho Corporativo',
+    num: '01',
+    title: 'Corporativo',
     description:
       'Constitución, contratos, gobierno corporativo y operaciones comerciales.',
     image: '/images/servicio-corporativo.jpg',
-    href: '/servicios/derecho-corporativo',
+    href: '/servicios/corporativo',
   },
   {
-    title: 'Derecho Laboral',
+    num: '02',
+    title: 'Laboral y Seguridad Social',
     description:
-      'Contratación, desvinculaciones, auditorías y defensa ante SUNAFIL.',
+      'Contratos, debida diligencia, SST, tercerización, inspecciones, EsSalud, negociaciones colectivas y personal extranjero.',
     image: '/images/servicio-laboral.jpg',
-    href: '/servicios/derecho-laboral',
+    href: '/servicios/laboral',
   },
   {
-    title: 'Derecho Tributario',
+    num: '03',
+    title: 'Tributario',
     description:
-      'Planeamiento, fiscalizaciones y defensa en contingencias fiscales.',
+      'Planeamiento, fiscalizaciones ante SUNAT y defensa en contingencias fiscales.',
     image: '/images/servicio-tributario.jpg',
-    href: '/servicios/derecho-tributario',
+    href: '/servicios/tributario',
   },
   {
+    num: '04',
     title: 'Compliance',
     description:
       'Programas de prevención de riesgos penales y administrativos, y cumplimiento normativo sectorial.',
@@ -38,11 +42,36 @@ export const services = [
     href: '/servicios/compliance',
   },
   {
-    title: 'Protección al Consumidor y Datos Personales',
+    num: '05',
+    title: 'Litigios',
     description:
-      'Políticas de privacidad, términos y condiciones, protocolos de reclamos y defensa administrativa.',
+      'Patrocinio ante el Poder Judicial en materia civil, comercial, constitucional y contencioso-administrativa, y tribunales arbitrales.',
+    image: '/images/servicio-litigios.jpg',
+    href: '/servicios/litigios',
+  },
+  {
+    num: '06',
+    title: 'Penal',
+    description:
+      'Prevención y gestión de riesgos penales empresariales, auditorías, investigaciones fiscales y defensa ante el Poder Judicial.',
+    image: '/images/servicio-penal.jpg',
+    href: '/servicios/penal',
+  },
+  {
+    num: '07',
+    title: 'Publicidad, Consumo y Protección de Datos Personales',
+    description:
+      'Consumo, regulación publicitaria, competencia desleal y cumplimiento integral en protección de datos personales.',
     image: '/images/servicio-consumidor-datos.jpg',
-    href: '/servicios/proteccion-consumidor-datos',
+    href: '/servicios/publicidad-consumo-datos',
+  },
+  {
+    num: '08',
+    title: 'Propiedad Intelectual',
+    description:
+      'Registro y defensa de marcas, patentes y derechos de autor, más regulación sanitaria para sectores farmacéutico, cosmético y alimentos.',
+    image: '/images/servicio-propiedad-intelectual.jpg',
+    href: '/servicios/propiedad-intelectual',
   },
 ];
 export const sectors = [
