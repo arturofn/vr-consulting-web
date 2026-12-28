@@ -13,7 +13,7 @@ export const services = [
     num: '01',
     title: 'Corporativo',
     description:
-      'Constitución, contratos, gobierno corporativo y operaciones comerciales.',
+      'Constitución de empresas, reorganizaciones societarias, Due Diligence, auditorías, gobierno corporativo y operaciones comerciales.',
     image: '/images/servicio-corporativo.jpg',
     href: '/servicios/corporativo',
   },
@@ -21,7 +21,7 @@ export const services = [
     num: '02',
     title: 'Laboral y Seguridad Social',
     description:
-      'Contratos, debida diligencia, SST, tercerización, inspecciones, EsSalud, negociaciones colectivas y personal extranjero.',
+      'Contratación laboral, ceses laborales, SST, tercerización e intermediación, SUNAFIL, EsSalud, negociaciones colectivas y personal extranjero.',
     image: '/images/servicio-laboral.jpg',
     href: '/servicios/laboral',
   },
@@ -29,7 +29,7 @@ export const services = [
     num: '03',
     title: 'Tributario',
     description:
-      'Planeamiento, fiscalizaciones ante SUNAT y defensa en contingencias fiscales.',
+      'Planeamiento, fiscalizaciones ante SUNAT y defensa legal en contingencias fiscales.',
     image: '/images/servicio-tributario.jpg',
     href: '/servicios/tributario',
   },
@@ -37,7 +37,7 @@ export const services = [
     num: '04',
     title: 'Compliance',
     description:
-      'Programas de prevención de riesgos penales y administrativos, y cumplimiento normativo sectorial.',
+      'Programas de prevención de riesgos penales, administrativos y de cumplimiento normativo sectorial.',
     image: '/images/servicio-compliance.jpg',
     href: '/servicios/compliance',
   },
@@ -45,7 +45,7 @@ export const services = [
     num: '05',
     title: 'Litigios',
     description:
-      'Patrocinio ante el Poder Judicial en materia civil, comercial, constitucional y contencioso-administrativa, y tribunales arbitrales.',
+      'Patrocinio ante el Poder Judicial en materia civil, comercial, constitucional y contencioso-administrativa, así como en tribunales arbitrales.',
     image: '/images/servicio-litigios.jpg',
     href: '/servicios/litigios',
   },
@@ -53,7 +53,7 @@ export const services = [
     num: '06',
     title: 'Penal',
     description:
-      'Prevención y gestión de riesgos penales empresariales, auditorías, investigaciones fiscales y defensa ante el Poder Judicial.',
+      'Prevención y gestión de riesgos penales empresariales, auditorías, investigaciones fiscales y defensa ante Fiscalía y Poder Judicial.',
     image: '/images/servicio-penal.jpg',
     href: '/servicios/penal',
   },
@@ -69,7 +69,7 @@ export const services = [
     num: '08',
     title: 'Propiedad Intelectual',
     description:
-      'Registro y defensa de marcas, patentes y derechos de autor, más regulación sanitaria para sectores farmacéutico, cosmético y alimentos.',
+      'Registro y defensa de marcas, patentes y derechos de autor.',
     image: '/images/servicio-propiedad-intelectual.jpg',
     href: '/servicios/propiedad-intelectual',
   },
@@ -114,25 +114,25 @@ export const differentiators = [
   {
     title: 'Atención cercana y personalizada',
     description:
-      'Trato directo con socios especialistas que conocen el día a día de tu operación.',
+      'Trato horizontal y directo con socios especialistas que conocen el día a día de tu operación.',
   },
   {
-    title: 'Visión empresarial y real',
+    title: 'Visión empresarial y real 360°',
     description:
-      'Vamos más allá del enfoque teórico: buscamos soluciones que viabilicen tus negocios.',
+      'Vamos más allá de la solución legal: buscamos el mayor beneficio económico para tu empresa.',
   },
   {
-    title: 'Soluciones integrales',
+    title: 'Respuestas rápidas',
     description:
-      'Cobertura multidisciplinaria en corporativo, laboral, tributario y litigios en un solo lugar.',
+      'Políticas internas de respuesta en el menor tiempo posible.',
   },
   {
     title: 'Acompañamiento permanente',
     description:
-      'Seguimiento continuo de tus asuntos legales para que nunca quedes desatendido.',
+      'Atención 24/7 por todos los canales de comunicación.',
   },
   {
-    title: 'Honorarios adaptados',
+    title: 'Honorarios justos',
     description:
       'Esquemas transparentes y ajustados al tamaño y necesidades reales de tu empresa.',
   },
